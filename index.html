@@ -719,7 +719,6 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Read the blog ↗</a>
         <a class="btn btn-ghost" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub profile ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/shashidharenugala/Borrowing-Base-Analyzer" target="_blank" rel="noopener">Borrowing-Base Analyzer ↗</a>
         <button type="button" class="btn btn-ghost" data-nav="research">Read the research</button>
       </div>
     </div>
@@ -847,22 +846,10 @@ var PROJECTS = [
             "Use AI to argue the bear case, then settle every disagreement from source documents"],
     data:["All prior project datasets","Rating agency default and recovery studies","RBI financial stability scenarios","Public bond pricing where available, limits stated"],
     deliverable:"<b>An institutional-style capstone report</b> — scenario analysis, valuation and default risk in one document, with the full model.",
-    value:"The complete analyst loop: credit view, valuation, downside quantification and clear communication, in a single piece of work." },
-
-  { id:"p0", no:"EXISTING WORK", cat:"Tools", catLabel:"Analytical tools", status:"Live on GitHub", statusClass:"live",
-    title:"Borrowing-Base Analyzer",
-    question:"Can collateral and borrowing-base checks be automated so eligibility and advance-rate logic is consistent every time?",
-    difficulty:"Built & public", effort:"Python · GitHub", tools:["Python","Collateral analysis","Automation"],
-    method:["Encode borrowing-base eligibility and advance-rate logic as repeatable code instead of one-off spreadsheets",
-            "Version every change on GitHub so the method's evolution is auditable",
-            "Keep it generic and public-data only — no confidential workplace or client information"],
-    data:["Synthetic / illustrative inputs only","No confidential borrower data"],
-    deliverable:"<b>A public Python repository</b> — proof of the automation mindset I bring from ABL into research tooling.",
-    value:"That my analysis is reproducible and tool-built, not just written — recruiters can read the code, not just the claim.",
-    link:"https://github.com/shashidharenugala/Borrowing-Base-Analyzer", linkLabel:"Open the repository ↗" }
+    value:"The complete analyst loop: credit view, valuation, downside quantification and clear communication, in a single piece of work." }
 ];
 
-var CATS = ["All","NBFC","Corporate","Valuation","G-Sec","Covenants","Capstone","Tools"];
+var CATS = ["All","NBFC","Corporate","Valuation","G-Sec","Covenants","Capstone"];
 var activeCat = "All";
 
 function cardHTML(p){
@@ -877,7 +864,7 @@ function cardHTML(p){
 }
 function renderHome(){
   document.getElementById("home-grid").innerHTML =
-    PROJECTS.filter(function(p){return p.id!=="p0";}).map(cardHTML).join("");
+    PROJECTS.map(cardHTML).join("");
 }
 function renderResearch(){
   var list = PROJECTS.filter(function(p){return activeCat==="All" || p.cat===activeCat;});

@@ -259,6 +259,39 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 .sheet li{margin-bottom:7px}
 .sheet .deliverable{background:var(--surface2);border-radius:12px;padding:16px 18px;color:var(--ink2);font-size:.95rem}
 .sheet .deliverable b{color:var(--ink)}
+
+/* ---------- completed project: covenant & refinancing wall ---------- */
+.wall-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.wall-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}
+.wall-head h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;line-height:1.15;margin:0}
+.wall-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:26px;margin-top:20px}
+@media(max-width:860px){.wall-grid{grid-template-columns:1fr}.wall-box{padding:22px 18px}}
+.wall-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.wall-inputs{grid-template-columns:1fr}}
+.wfield label{display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.wfield input{width:100%;font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.wfield input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.wfield.wide{grid-column:1/-1}
+.wfield input[type=range]{accent-color:var(--accent);padding:0;border:0;background:transparent}
+.wall-out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wall-cell{background:var(--surface);padding:16px}
+.wall-cell .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.35rem;line-height:1.15}
+.wall-cell .l{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;line-height:1.5}
+.wall-cell.bad .v{color:var(--amber)}
+.wall-verdict{margin-top:14px;background:var(--surface2);border-radius:12px;padding:16px 18px;color:var(--ink2);font-size:.95rem}
+.wall-verdict b{color:var(--ink)}
+.ladder{margin-top:22px}
+.ladder h4,.wall-box h4.sub{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.rung{display:grid;grid-template-columns:74px 1fr 92px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rung .yr{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink2)}
+.rung .amt{font-family:"IBM Plex Mono",monospace;text-align:right;color:var(--ink2)}
+.rung .track{height:18px;background:var(--surface2);border-radius:5px;overflow:hidden}
+.rung .fill{height:100%;background:var(--accent);border-radius:5px;min-width:2px;transition:width .25s ease}
+.rung.peak .fill{background:var(--amber)}
+.rung.peak .yr{color:var(--amber)}
+@media(max-width:480px){.rung{grid-template-columns:58px 1fr 76px;gap:8px}}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:860px){.findings{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -324,7 +357,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div class="metric"><div class="v">~5 years</div><div class="l">ABL underwriting &amp;<br>portfolio management</div></div>
       <div class="metric"><div class="v">12 pieces</div><div class="l">Published writing, 2020–21<br>Blog + LinkedIn articles</div></div>
       <div class="metric"><div class="v">2 gold medals</div><div class="l">ITM Business School, 2021<br>Best performer · Finance</div></div>
-      <div class="metric"><div class="v">CFA L1</div><div class="l">Sat November 2026<br>B.Com · PGDM/MBA Finance</div></div>
+      <div class="metric"><div class="v">6 projects</div><div class="l">Flagship research programme<br>Project 05 now published</div></div>
     </div>
   </div>
 
@@ -392,6 +425,118 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   <section class="block" style="padding-top:24px"><div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
     <div class="grid" id="research-grid"></div>
+  </div></section>
+
+  <section class="block" id="covenant-project"><div class="wrap">
+    <div class="sec-head"><span class="no">05 · PUBLISHED</span><h2>Covenants &amp; the refinancing wall — completed</h2><p>December 2026 · Educational method study. The worked example uses a hypothetical issuer so every number can be checked and changed; it is not a real company and not a recommendation.</p></div>
+
+    <div class="wall-box">
+      <div class="wall-head">
+        <div>
+          <p class="kicker" style="margin-bottom:8px">Project 05 · Covenant &amp; refinancing risk</p>
+          <h3>When does the debt come due, what do the covenants force — and which one binds first?</h3>
+        </div>
+        <span class="pill live">Published</span>
+      </div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">A bond can look comfortable on leverage and still be close to trouble. This project joins the two questions bondholders actually face: <b>headroom</b> — how far earnings can fall before a covenant is breached — and <b>the wall</b> — how much debt matures, and when, against the liquidity available to meet it. Change any input below and the headroom, the binding covenant and the maturity ladder update together.</p>
+
+      <div class="wall-grid">
+        <div>
+          <h4 class="sub">Illustrative issuer — inputs (₹ crore)</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="w-ebitda">EBITDA</label><input type="number" id="w-ebitda" value="1000" min="1" step="10"></div>
+            <div class="wfield"><label for="w-debt">Total debt</label><input type="number" id="w-debt" value="4200" min="0" step="50"></div>
+            <div class="wfield"><label for="w-interest">Annual interest</label><input type="number" id="w-interest" value="380" min="1" step="10"></div>
+            <div class="wfield"><label for="w-cash">Cash</label><input type="number" id="w-cash" value="450" min="0" step="10"></div>
+            <div class="wfield"><label for="w-lines">Undrawn committed lines</label><input type="number" id="w-lines" value="600" min="0" step="10"></div>
+            <div class="wfield"><label for="w-maxlev">Max leverage covenant (×)</label><input type="number" id="w-maxlev" value="5" min="0.1" step="0.1"></div>
+            <div class="wfield"><label for="w-mincov">Min interest-cover covenant (×)</label><input type="number" id="w-mincov" value="2.5" min="0.1" step="0.1"></div>
+            <div class="wfield"><label for="w-y1">Maturing — Year 1</label><input type="number" id="w-y1" value="400" min="0" step="10"></div>
+            <div class="wfield"><label for="w-y2">Maturing — Year 2</label><input type="number" id="w-y2" value="650" min="0" step="10"></div>
+            <div class="wfield"><label for="w-y3">Maturing — Year 3</label><input type="number" id="w-y3" value="1200" min="0" step="10"></div>
+            <div class="wfield"><label for="w-y4">Maturing — Year 4</label><input type="number" id="w-y4" value="800" min="0" step="10"></div>
+            <div class="wfield"><label for="w-y5">Maturing — Year 5+</label><input type="number" id="w-y5" value="1150" min="0" step="10"></div>
+            <div class="wfield wide"><label for="w-shock">Stress: EBITDA change <span id="w-shock-o" style="color:var(--ink);font-weight:700">0%</span></label><input type="range" id="w-shock" min="-40" max="20" step="1" value="0"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">Defaults are invented for teaching the method. For a real issuer, every input is taken from the offer document, trust deed, annual-report debt schedule and exchange compliance filings — and cited to page and date.</p>
+        </div>
+
+        <div>
+          <h4 class="sub">Headroom &amp; liquidity — results</h4>
+          <div class="wall-out">
+            <div class="wall-cell" id="c-lev"><div class="v" id="w-lev">—</div><div class="l">Leverage · debt / EBITDA</div></div>
+            <div class="wall-cell" id="c-cov"><div class="v" id="w-cov">—</div><div class="l">Interest cover · EBITDA / interest</div></div>
+            <div class="wall-cell"><div class="v" id="w-levhead">—</div><div class="l">EBITDA fall allowed before leverage covenant</div></div>
+            <div class="wall-cell"><div class="v" id="w-covhead">—</div><div class="l">EBITDA fall allowed before cover covenant</div></div>
+            <div class="wall-cell"><div class="v" id="w-liq12">—</div><div class="l">Liquidity vs next-12-month maturities</div></div>
+            <div class="wall-cell"><div class="v" id="w-liq24">—</div><div class="l">Liquidity vs next-24-month maturities</div></div>
+          </div>
+          <div class="wall-verdict" id="w-verdict" aria-live="polite"></div>
+
+          <div class="ladder">
+            <h4>The refinancing wall — maturities by year</h4>
+            <div id="w-ladder"></div>
+            <p style="color:var(--muted);font-size:.86rem;margin:10px 0 0" id="w-peak"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="findings">
+      <div class="panel">
+        <h3>What the default example shows</h3>
+        <p>At the starting inputs, before any stress:</p>
+        <ul class="check">
+          <li><div><b>Leverage looks fine.</b> 4.20× against a 5.0× covenant — EBITDA could fall 16% before that test binds.</div></li>
+          <li><div><b>Cover binds first.</b> 2.63× against a 2.5× minimum — only a 5% EBITDA fall breaches it. The comfortable ratio is not the binding one.</div></li>
+          <li><div><b>Liquidity covers Year 1, not Year 2.</b> ₹1,050 crore of cash and lines is 2.63× the next 12 months, but exactly 1.00× the next 24 — nothing left for a bad year.</div></li>
+          <li><div><b>The wall peaks in Year 3.</b> ₹1,200 crore, 28.6% of all debt, refinances in one year — the date the whole credit story must be re-underwritten by the market.</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>The covenant map</h3>
+        <p>What I extract from every offer document before forming a view:</p>
+        <ul class="check">
+          <li><div><b>Financial covenants</b> — leverage, cover, net worth, current ratio: level, test dates, cure rights, equity-cure limits.</div></li>
+          <li><div><b>Incurrence &amp; negative covenants</b> — new debt, liens, dividends, asset sales, related-party limits.</div></li>
+          <li><div><b>Security &amp; guarantees</b> — asset cover, charge ranking, guarantor support, and what is actually enforceable.</div></li>
+          <li><div><b>Reporting covenants</b> — compliance certificates and deadlines; late paper is often the first warning.</div></li>
+          <li><div><b>Events of default</b> — cross-default, change of control, rating triggers, put options and step-up coupons.</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Refinancing capacity checklist</h3>
+        <p>How the wall gets climbed — or doesn't:</p>
+        <ul class="check">
+          <li><div><b>Internal accruals</b> — free cash flow after capex, interest and dividends, not just EBITDA.</div></li>
+          <li><div><b>Committed liquidity</b> — undrawn lines that are committed, not merely sanctioned, and their own covenants.</div></li>
+          <li><div><b>Market access</b> — rating headroom, recent issuance, investor base, spread at which refinancing still works.</div></li>
+          <li><div><b>Asset cover &amp; sales</b> — unencumbered assets and realistic disposal proceeds under stress.</div></li>
+          <li><div><b>Sponsor / group support</b> — explicit guarantees versus assumed support; only the former is counted.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:18px">
+      <div class="panel">
+        <h3>Method, end to end</h3>
+        <ol class="steps">
+          <li><div><b>Extract</b><span>Every covenant, trigger, security term and maturity from the offer documents — AI-assisted, then verified by hand against the page.</span></div></li>
+          <li><div><b>Ladder</b><span>All debt by maturity year, instrument and ranking; concentration and the peak refinancing year marked.</span></div></li>
+          <li><div><b>Stress</b><span>EBITDA and interest shocked until each covenant binds; the first to bind sets the real headroom.</span></div></li>
+          <li><div><b>Judge capacity</b><span>Liquidity, accruals, market access and asset cover tested against the wall — then the view is written, with sources and date.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Limits of this study</h3>
+        <ul class="check">
+          <li><div><b>Hypothetical issuer.</b> The numbers demonstrate the method; they describe no real company and support no investment decision.</div></li>
+          <li><div><b>Two covenants only.</b> Real documents carry definitions, add-backs and cure rights that can move headroom materially — which is why extraction comes first.</div></li>
+          <li><div><b>Static liquidity.</b> Cash and lines are shown as entered; a full study models how both move through the stress.</div></li>
+          <li><div><b>Next application.</b> The same template, run on a named issuer from public filings, with every figure cited — feeding the Project 06 capstone.</div></li>
+        </ul>
+      </div>
+    </div>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -644,7 +789,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div class="phase"><span class="wk">Weeks 5–9 · Credit research</span><h3>Reading for debt investors</h3><p>Leverage and coverage, cash-flow debt service, capital structure, maturity and recovery analysis.</p><div class="out"><b>Output</b>Project 01 — NBFC credit report</div></div>
       <div class="phase"><span class="wk">Weeks 10–14 · Valuation</span><h3>Pricing the risk</h3><p>Bond pricing, yield-curve and spread analysis, relative valuation across issuers.</p><div class="out"><b>Output</b>Projects 02–03 — comparison &amp; relative value</div></div>
       <div class="phase"><span class="wk">Weeks 15–18 · Tools</span><h3>AI &amp; analytical workflow</h3><p>AI-assisted document analysis, Excel and Power Query modelling, Python where it earns its place, visualisation.</p><div class="out"><b>Output</b>Project 04 — G-Sec yield-curve analysis</div></div>
-      <div class="phase"><span class="wk">Weeks 19–23 · Portfolio</span><h3>Publish the hard ones</h3><p>Covenant and refinancing analysis, then the scenario capstone combining valuation and default risk.</p><div class="out"><b>Output</b>Projects 05–06 — covenants &amp; capstone</div></div>
+      <div class="phase"><span class="wk">Weeks 19–23 · Portfolio</span><h3>Publish the hard ones</h3><p>Covenant and refinancing analysis — Project 05 is now published — then the scenario capstone combining valuation and default risk.</p><div class="out"><b>Output</b>Project 05 published · Project 06 capstone next</div></div>
       <div class="phase"><span class="wk">Weeks 24–26 · Positioning</span><h3>Be findable</h3><p>LinkedIn and YouTube research presentations, networking, résumé aligned to the published work.</p><div class="out"><b>Output</b>Six projects live, presented and linked</div></div>
     </div>
   </div></section>
@@ -824,17 +969,21 @@ var PROJECTS = [
     deliverable:"<b>A yield-curve analysis with reproducible charts</b> and the cleaned dataset published alongside.",
     value:"Sovereign curve fluency — the benchmark every corporate spread in Projects 03 and 06 is measured against." },
 
-  { id:"p5", no:"PROJECT 05", cat:"Covenants", catLabel:"Covenants & refinancing", status:"Next to publish", statusClass:"next",
+  { id:"p5", no:"PROJECT 05", cat:"Covenants", catLabel:"Covenants & refinancing", status:"Published", statusClass:"live",
     title:"Covenants & the refinancing wall",
     question:"When does the debt actually come due, what do the covenants force — and how much headroom is left before they bite?",
-    difficulty:"Advanced", effort:"~26 hours", tools:["Excel","AI covenant extraction","Maturity ladder"],
-    method:["Extract every covenant, trigger and security term from the offer documents — AI-assisted, hand-verified",
-            "Build the full debt maturity ladder and mark the refinancing concentration by year",
-            "Stress leverage and coverage to find the covenant that binds first, and when",
-            "Assess refinancing capacity: cash, undrawn lines, market access, asset cover"],
-    data:["Bond offer documents and trust deeds (public filings)","Annual report debt schedules and contingent liabilities","Exchange disclosures on covenant compliance","Rating rationale commentary on liquidity"],
-    deliverable:"<b>A covenant &amp; refinancing-risk report</b> with a maturity-ladder model and headroom sensitivities. Repository: covenant-refinancing-risk.",
-    value:"My ABL home ground — covenants, collateral and compliance — applied to public bond documentation, where most analysts skim and bondholders get surprised." },
+    difficulty:"Advanced", effort:"Completed · Dec 2026", tools:["Interactive model","AI covenant extraction","Maturity ladder"],
+    method:["Extracted the full covenant map — financial, incurrence, security, reporting and events of default — as the template for any offer document",
+            "Built the refinancing wall: maturities by year, peak-year concentration, and liquidity cover over 12 and 24 months",
+            "Stressed EBITDA to find the covenant that binds first — in the worked example, interest cover at a 5% fall, long before leverage at 16%",
+            "Set out the refinancing-capacity checklist: accruals, committed lines, market access, asset cover and explicit support"],
+    data:["Worked example: a clearly-labelled hypothetical issuer, so the method can be checked without inventing a real company's figures",
+          "For a named issuer: bond offer documents and trust deeds (public filings)",
+          "Annual report debt schedules, contingent liabilities and exchange covenant-compliance disclosures",
+          "Rating rationale commentary on liquidity"],
+    deliverable:"<b>A published covenant &amp; refinancing-risk study on this page</b> — covenant map, interactive headroom and maturity-ladder model, worked findings, capacity checklist and stated limits. Educational; not a recommendation.",
+    value:"My ABL home ground — covenants, collateral and compliance — applied to public bond documentation, where most analysts skim and bondholders get surprised.",
+    internal:"covenant-project", linkLabel:"Read the completed project ↓" },
 
   { id:"p6", no:"PROJECT 06", cat:"Capstone", catLabel:"Capstone", status:"Planned", statusClass:"",
     title:"Capstone: value under stress",
@@ -890,14 +1039,21 @@ function openProject(id){
   document.getElementById("sheet-spec").innerHTML =
       '<div><div class="k">Status</div><div class="v">'+p.status+'</div></div>'
     + '<div><div class="k">Difficulty</div><div class="v">'+p.difficulty+'</div></div>'
-    + '<div><div class="k">Planned effort</div><div class="v">'+p.effort+'</div></div>'
+    + '<div><div class="k">Effort</div><div class="v">'+p.effort+'</div></div>'
     + '<div><div class="k">Tools</div><div class="v">'+p.tools.join(" · ")+'</div></div>';
   document.getElementById("sheet-method").innerHTML = p.method.map(function(m){return "<li>"+m+"</li>";}).join("");
   document.getElementById("sheet-data").innerHTML = p.data.map(function(d){return "<li>"+d+"</li>";}).join("");
   document.getElementById("sheet-deliverable").innerHTML = p.deliverable;
   document.getElementById("sheet-value").textContent = p.value;
-  document.getElementById("sheet-link").innerHTML = p.link
-    ? '<a class="btn btn-primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>' : "";
+  document.getElementById("sheet-link").innerHTML = p.internal
+    ? '<button type="button" class="btn btn-primary" id="sheet-internal">'+p.linkLabel+'</button>'
+    : p.link ? '<a class="btn btn-primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>' : "";
+  var ib = document.getElementById("sheet-internal");
+  if(ib) ib.addEventListener("click", function(){
+    closeProject(); showPage("research");
+    var t = document.getElementById(p.internal);
+    if(t) setTimeout(function(){ t.scrollIntoView({behavior:"smooth",block:"start"}); }, 60);
+  });
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   document.getElementById("sheet-close").focus();
@@ -985,6 +1141,66 @@ function wireCalc(prefix){
 document.getElementById("calc-slot-home").innerHTML = calcHTML("home");
 document.getElementById("calc-slot-methods").innerHTML = calcHTML("meth");
 wireCalc("home"); wireCalc("meth");
+
+
+/* ---------- covenant & refinancing wall model ---------- */
+(function(){
+  var ids=["ebitda","debt","interest","cash","lines","maxlev","mincov","y1","y2","y3","y4","y5","shock"];
+  var el={}; ids.forEach(function(k){ el[k]=document.getElementById("w-"+k); });
+  if(!el.ebitda) return;
+  function num(k){ var v=parseFloat(el[k].value); return isFinite(v)?v:0; }
+  function fmt(x,d){ return isFinite(x)?x.toFixed(d):"—"; }
+  function pct(x){ return isFinite(x)?(x>=0?x.toFixed(0)+"%":"breached"):"—"; }
+  function update(){
+    var shock=num("shock");
+    document.getElementById("w-shock-o").textContent=(shock>0?"+":"")+shock+"%";
+    var ebitda=Math.max(num("ebitda")*(1+shock/100),0.0001);
+    var debt=num("debt"), interest=Math.max(num("interest"),0.0001);
+    var lev=debt/ebitda, cov=ebitda/interest;
+    var maxlev=Math.max(num("maxlev"),0.0001), mincov=Math.max(num("mincov"),0.0001);
+    var levHead=1-(debt/maxlev)/ebitda;      /* EBITDA fall allowed before leverage binds */
+    var covHead=1-(mincov*interest)/ebitda;  /* EBITDA fall allowed before cover binds */
+    var liq=num("cash")+num("lines");
+    var mats=[num("y1"),num("y2"),num("y3"),num("y4"),num("y5")];
+    var m12=mats[0], m24=mats[0]+mats[1];
+    document.getElementById("w-lev").textContent=fmt(lev,2)+"×";
+    document.getElementById("w-cov").textContent=fmt(cov,2)+"×";
+    document.getElementById("w-levhead").textContent=pct(levHead*100);
+    document.getElementById("w-covhead").textContent=pct(covHead*100);
+    document.getElementById("w-liq12").textContent=m12>0?fmt(liq/m12,2)+"×":"no maturities";
+    document.getElementById("w-liq24").textContent=m24>0?fmt(liq/m24,2)+"×":"no maturities";
+    document.getElementById("c-lev").classList.toggle("bad",lev>maxlev);
+    document.getElementById("c-cov").classList.toggle("bad",cov<mincov);
+    var binds = covHead<levHead ? "interest cover" : "leverage";
+    var tightest = Math.min(levHead,covHead)*100;
+    var verdict;
+    if(lev>maxlev || cov<mincov){
+      verdict="<b>Covenant breach at these inputs.</b> "+(cov<mincov?"Interest cover":"Leverage")+" is already outside its limit — in a real credit this means waiver, cure, repricing or enforcement discussions, in that order of hope.";
+    } else if(tightest<10){
+      verdict="<b>Thin headroom — "+binds+" binds first.</b> EBITDA can fall only about "+tightest.toFixed(0)+"% before a covenant is breached. The other ratio may look comfortable; this one sets the real margin of safety.";
+    } else if(tightest<25){
+      verdict="<b>Moderate headroom — "+binds+" binds first</b> after roughly a "+tightest.toFixed(0)+"% EBITDA fall. Watch the refinancing wall alongside it: headroom is only useful if maturities can also be met.";
+    } else {
+      verdict="<b>Comfortable headroom — "+binds+" binds first</b> only after roughly a "+tightest.toFixed(0)+"% EBITDA fall. The binding question shifts from covenants to refinancing concentration and market access.";
+    }
+    if(m24>0 && liq/m24<1) verdict+=" Liquidity does not cover the next 24 months of maturities — refinancing or accruals must fill the gap.";
+    document.getElementById("w-verdict").innerHTML=verdict;
+    var peak=Math.max.apply(null,mats.concat([1]));
+    var total=mats.reduce(function(a,b){return a+b;},0);
+    var labels=["Year 1","Year 2","Year 3","Year 4","Year 5+"];
+    document.getElementById("w-ladder").innerHTML=mats.map(function(m,i){
+      return '<div class="rung'+(m===peak&&m>0?' peak':'')+'"><span class="yr">'+labels[i]+'</span>'
+        +'<span class="track"><span class="fill" style="display:block;width:'+(m/peak*100).toFixed(1)+'%"></span></span>'
+        +'<span class="amt">₹'+m.toLocaleString("en-IN")+' cr</span></div>';
+    }).join("");
+    var pi=mats.indexOf(peak);
+    document.getElementById("w-peak").textContent = total>0
+      ? "Peak wall: "+labels[pi]+" — ₹"+peak.toLocaleString("en-IN")+" crore, "+(peak/total*100).toFixed(1)+"% of the ₹"+total.toLocaleString("en-IN")+" crore maturity ladder entered above."
+      : "Enter maturities to see the wall.";
+  }
+  ids.forEach(function(k){ el[k].addEventListener("input",update); });
+  update();
+})();
 
 renderHome();
 renderResearch();

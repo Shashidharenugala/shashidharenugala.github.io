@@ -135,6 +135,15 @@ section.block{padding:56px 0 8px}
 .card .meta{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;
   font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
 .card .meta .open{color:var(--accent);font-weight:600}
+a.card{text-decoration:none}
+.card .date{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
+.card .read{color:var(--accent);font-weight:700;font-size:.9rem}
+.writing-list{margin:0;padding:0;list-style:none}
+.writing-list li{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.writing-list li:first-child{border-top:0}
+.writing-list b{display:block}
+.writing-list span{color:var(--muted);font-size:.9rem}
+.writing-list time{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);white-space:nowrap;padding-top:3px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px;border:1px dashed var(--line2);border-radius:14px}
 
 /* ---------- template / lists ---------- */
@@ -260,10 +269,12 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
     <nav class="main" aria-label="Pages">
       <button type="button" data-nav="home" aria-current="page">Home</button>
       <button type="button" data-nav="research">Research</button>
+      <button type="button" data-nav="writing">Writing</button>
       <button type="button" data-nav="about">About</button>
       <button type="button" data-nav="methods">Methods &amp; AI</button>
       <button type="button" data-nav="contact">Contact</button>
     </nav>
+    <a class="gh-link" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="gh-link" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </header>
@@ -276,10 +287,10 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div>
         <p class="kicker">Credit &amp; Fixed-Income Research · India</p>
         <h1>Reading balance sheets the way <em>bondholders</em> do.</h1>
-        <p class="lede">I'm Shashidhar — an ABL portfolio management analyst and underwriter with about five years in asset-based lending, now building an independent research portfolio in corporate credit, NBFC bonds, government securities and relative value. Every project here is built from public data, with the method shown.</p>
+        <p class="lede">I'm Shashidhar Reddy Enugala — an ABL portfolio management analyst and underwriter in Hyderabad, with about five years in asset-based lending. I've been writing about money, credit and markets since 2020; now I'm building that into an independent research portfolio in corporate credit, NBFC bonds, government securities and relative value, from public data, with the method shown.</p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-primary" data-nav="research">View the research →</button>
-          <button type="button" class="btn btn-ghost" data-nav="about">About &amp; experience</button>
+          <button type="button" class="btn btn-primary" data-nav="writing">Read my writing →</button>
+          <button type="button" class="btn btn-ghost" data-nav="research">Research projects</button>
         </div>
       </div>
       <figure class="fig" style="margin:0">
@@ -311,14 +322,43 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 
     <div class="metrics">
       <div class="metric"><div class="v">~5 years</div><div class="l">ABL underwriting &amp;<br>portfolio management</div></div>
-      <div class="metric"><div class="v">6 projects</div><div class="l">Flagship research,<br>beginner → advanced</div></div>
+      <div class="metric"><div class="v">12 pieces</div><div class="l">Published writing, 2020–21<br>Blog + LinkedIn articles</div></div>
+      <div class="metric"><div class="v">2 gold medals</div><div class="l">ITM Business School, 2021<br>Best performer · Finance</div></div>
       <div class="metric"><div class="v">CFA L1</div><div class="l">Sat November 2026<br>B.Com · PGDM/MBA Finance</div></div>
-      <div class="metric"><div class="v">Public data</div><div class="l">RBI · SEBI · NSE · BSE<br>CCIL · annual reports</div></div>
     </div>
   </div>
 
+
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>Coverage</h2><p>Six areas, sequenced so each one builds on the last — starting closest to my ABL work.</p></div>
+    <div class="sec-head"><span class="no">01</span><h2>Featured writing</h2><p>Published work from my blog and LinkedIn — credit, RBI and project finance, written before this portfolio existed.</p></div>
+    <div class="grid">
+      <a class="card" href="https://srenugala.blogspot.com/2020/05/project-finance.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">PROJECT FINANCE</span><span class="date">May 2020</span></span>
+        <h3>Project Finance</h3>
+        <p class="q">Non-recourse debt, cover ratios, mezzanine structures and how a project-finance model is built — revenue, cost and debt sheets, and how a bank tests whether projected cash flows can repay.</p>
+        <span class="tags"><span class="tag">Credit structures</span><span class="tag">Modelling</span></span>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/08/should-you-sign-as-guarantor.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">CREDIT &amp; GUARANTEES</span><span class="date">Aug 2021</span></span>
+        <h3>Should you sign as a guarantor?</h3>
+        <p class="q">Guarantor or co-applicant? How the distinction shows up on a credit report, and why signing without reading can cut your own loan eligibility by 10–20%.</p>
+        <span class="tags"><span class="tag">Guarantees</span><span class="tag">Credit reports</span></span>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/06/rbi-dividend-to-government-of-india.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">RBI &amp; FISCAL</span><span class="date">Jun 2021</span></span>
+        <h3>RBI dividend to Government of India</h3>
+        <p class="q">The ₹99,122 crore transfer against ₹60,000 crore estimated — why it rose, the 5.5% risk buffer, and what it meant for the fiscal deficit.</p>
+        <span class="tags"><span class="tag">RBI</span><span class="tag">Fiscal policy</span></span>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+    </div>
+    <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="writing">All writing — blog &amp; LinkedIn →</button></p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>Coverage</h2><p>Six areas, sequenced so each one builds on the last — starting closest to my ABL work.</p></div>
     <div class="coverage">
       <div class="cov"><span class="no">01</span><h3>Corporate bonds</h3><p>Issuer creditworthiness, capital structure, repayment capacity and refinancing risk.</p></div>
       <div class="cov"><span class="no">02</span><h3>NBFC &amp; FI bonds</h3><p>Funding mix, ALM, asset quality and leverage in Indian non-bank lenders.</p></div>
@@ -330,13 +370,13 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">02</span><h2>Selected work</h2><p>The six flagship projects. Open any card for the question, method, data and deliverable.</p></div>
+    <div class="sec-head"><span class="no">03</span><h2>Selected work</h2><p>The six flagship projects. Open any card for the question, method, data and deliverable.</p></div>
     <div class="grid" id="home-grid"></div>
     <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="research">All research, with filters →</button></p>
   </div></section>
 
   <section class="block" style="padding-bottom:8px"><div class="wrap">
-    <div class="sec-head"><span class="no">03</span><h2>Toolkit, live</h2><p>Not a screenshot — drag the sliders. Bond maths is the foundation everything else stands on.</p></div>
+    <div class="sec-head"><span class="no">04</span><h2>Toolkit, live</h2><p>Not a screenshot — drag the sliders. Bond maths is the foundation everything else stands on.</p></div>
     <div id="calc-slot-home"></div>
   </div></section>
 </div>
@@ -371,14 +411,111 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       </div>
       <div class="panel">
         <h3>Publishing principles</h3>
-        <p>How this portfolio stays credible — and within the rules — while I work at a bank.</p>
+        <p>How this portfolio stays credible — and within the rules — alongside a full-time credit role.</p>
         <ul class="check">
-          <li><div><b>Public data only.</b> Annual reports, exchange filings, RBI / SEBI / CCIL publications. No employer or client information, ever.</div></li>
+          <li><div><b>Public data only.</b> Annual reports, exchange filings, RBI / SEBI / CCIL publications. No confidential workplace or client information, ever.</div></li>
           <li><div><b>Educational, not advisory.</b> No buy / sell / hold calls, price targets or personalised recommendations.</div></li>
           <li><div><b>Method shown.</b> Models and assumptions published alongside conclusions, so anyone can re-run the numbers.</div></li>
           <li><div><b>AI checked, not trusted.</b> Every AI-extracted figure verified against the source document before it appears.</div></li>
           <li><div><b>Dated and corrected.</b> Each note carries its data date; errors are corrected visibly, not quietly edited.</div></li>
         </ul>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+
+<!-- ================= WRITING ================= -->
+<div class="page" id="page-writing">
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Writing · Since 2020</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Writing about money,<br>before it was a <em>portfolio</em>.</h1>
+    <p class="lede">Eight posts on my blog and five articles on LinkedIn, published between 2020 and 2021 — on guarantees and credit reports, the RBI, housing finance, project finance and the books that shaped how I think. The research projects on this site are the next chapter of the same habit, at institutional depth.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Visit the blog ↗</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn articles ↗</a>
+    </div>
+  </div>
+
+  <section class="block" style="padding-top:36px"><div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>From the blog</h2><p>srenugala.blogspot.com — newest first. Reading notes are labelled as such and credited to their authors.</p></div>
+    <div class="grid">
+      <a class="card" href="https://srenugala.blogspot.com/2021/08/should-you-sign-as-guarantor.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">CREDIT &amp; GUARANTEES</span><span class="date">14 Aug 2021</span></span>
+        <h3>Should you sign as a guarantor?</h3>
+        <p class="q">Guarantor or co-applicant — how each appears on a credit report, and why signing unread can reduce your own loan eligibility by 10–20%.</p>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/07/lets-talk-money.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">READING NOTES</span><span class="date">3 Jul 2021</span></span>
+        <h3>Let's Talk Money</h3>
+        <p class="q">Notes from Monika Halan's book on money management in India: emergency funds, separating insurance from investment, and building a “money box” as a system.</p>
+        <span class="meta"><span>Blog · Book notes</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/06/rbi-dividend-to-government-of-india.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">RBI &amp; FISCAL</span><span class="date">1 Jun 2021</span></span>
+        <h3>RBI dividend to Government of India</h3>
+        <p class="q">₹99,122 crore transferred against ₹60,000 crore estimated — forex reserves, interest income, the 5.5% risk buffer and the fiscal-deficit link.</p>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/05/extinction-of-rs-2000.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">CURRENCY &amp; PAYMENTS</span><span class="date">28 May 2021</span></span>
+        <h3>Extinction of Rs. 2,000</h3>
+        <p class="q">Tracking the ₹2,000 note's disappearance from circulation in RBI data — and what rising ₹500 circulation and digital payments said about how India pays. Also published on LinkedIn.</p>
+        <span class="meta"><span>Blog + LinkedIn</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/05/swamih.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">HOUSING FINANCE</span><span class="date">27 May 2021</span></span>
+        <h3>SWAMIH</h3>
+        <p class="q">The ₹25,000 crore Special Window for Affordable and Mid-Income Housing — an alternative investment fund to complete nearly 60,000 stalled homes, and who funded it.</p>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2021/03/the-intelligent-investor-benjamin-graham.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">READING NOTES</span><span class="date">4 Mar 2021</span></span>
+        <h3>The Intelligent Investor — Benjamin Graham</h3>
+        <p class="q">Notes on Graham's principles: safety of principal, Mr Market, defensive vs enterprising investors — including his case that good bonds protect income better than stocks.</p>
+        <span class="meta"><span>Blog · Book notes</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2020/05/project-finance.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">PROJECT FINANCE</span><span class="date">6 May 2020</span></span>
+        <h3>Project Finance</h3>
+        <p class="q">Non-recourse debt, loan-life cover ratios, mezzanine finance and the revenue / cost / debt sheets of a project model — and how a bank tests repayment from projected cash flows.</p>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+      <a class="card" href="https://srenugala.blogspot.com/2020/01/current-trends.html" target="_blank" rel="noopener">
+        <span class="top"><span class="no">MACRO</span><span class="date">10 Jan 2020</span></span>
+        <h3>Current trends</h3>
+        <p class="q">A 2019 macro snapshot — inflation, repo rate, fiscal and current-account deficits, GDP growth — the first post, and the start of watching indicators rather than headlines.</p>
+        <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
+      </a>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>LinkedIn articles</h2><p>Published on LinkedIn, where I write for 2K followers. Open my profile to read them in full.</p></div>
+    <div class="split">
+      <div class="panel">
+        <h3>Articles, 2020–21</h3>
+        <p>Sector analysis, corporate takeovers and public policy — the MBA-years writing.</p>
+        <ul class="writing-list">
+          <li><div><b>Extinction of Rs. 2,000</b><span>The ₹2,000 note's exit from circulation, in RBI data.</span></div><time>28 May 2021</time></li>
+          <li><div><b>Once upon a time… Mindtree</b><span>L&amp;T's takeover of Mindtree and what it meant.</span></div><time>14 Jul 2020</time></li>
+          <li><div><b>Atal Pension Yojana (Swavalamban Yojana)</b><span>The government-backed pension scheme, explained.</span></div><time>7 Jul 2020</time></li>
+          <li><div><b>Financial Service Sector Analysis</b><span>The sector's 36.51% weight in the NIFTY, and what drives it.</span></div><time>1 May 2020</time></li>
+          <li><div><b>Lockdown…! Not Applicable for MBA Students</b><span>Using lockdown to learn from live business challenges.</span></div><time>2 Apr 2020</time></li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">Read on LinkedIn ↗</a></p>
+      </div>
+      <div class="panel">
+        <h3>What the writing shows</h3>
+        <p>The through-line from 2020 to the research projects here.</p>
+        <ul class="check">
+          <li><div><b>Credit first.</b> Guarantees, project-finance structures and repayment tests — the lender's questions, from the start.</div></li>
+          <li><div><b>Policy to portfolio.</b> RBI dividends, currency in circulation, SWAMIH — tracing how public policy reaches banks and NBFCs.</div></li>
+          <li><div><b>Reading in public.</b> Graham and Halan, noted and argued with — the habit behind the Methods &amp; AI workflow.</div></li>
+          <li><div><b>Now, at depth.</b> The six flagship projects take the same questions to issuer-level bond research, with models attached.</div></li>
+        </ul>
+        <p style="margin:18px 0 0"><button type="button" class="btn btn-primary" data-nav="research">See the research projects →</button></p>
       </div>
     </div>
   </div></section>
@@ -392,25 +529,72 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div>
         <p class="big-quote">Five years of asking <em>“will this borrower repay?”</em> — now asking it in public, about bonds.</p>
         <p style="color:var(--ink2);margin-top:22px">My day job is asset-based lending: underwriting borrowers against collateral, setting risk ratings, monitoring covenants and borrowing bases, and writing the credit memoranda and annual reviews behind lending decisions. That is credit research with a different label — the same financial statements, the same downside questions, the same obsession with what happens when cash flow disappoints.</p>
-        <p style="color:var(--ink2)">This portfolio is how I extend that craft to the bond market: NBFC and corporate credit first, then valuation, relative value and the government curve — one published project at a time, alongside the job.</p>
+        <p style="color:var(--ink2)">Before the job there was the writing: a blog and LinkedIn articles from 2020 onwards, a PGDM/MBA at ITM Business School finished as gold medalist of the 2021 batch — and gold medalist in Finance — and papers presented at NIT Warangal and KITS Warangal. This portfolio is how I extend that craft to the bond market: NBFC and corporate credit first, then valuation, relative value and the government curve — one published project at a time, alongside the job.</p>
         <div class="hero-cta" style="margin-top:24px">
           <button type="button" class="btn btn-primary" data-nav="research">See the projects →</button>
-          <a class="btn btn-ghost" href="https://github.com/shashidharenugala/Borrowing-Base-Analyzer" target="_blank" rel="noopener">Borrowing-Base Analyzer ↗</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
         </div>
       </div>
       <div class="facts">
-        <div class="fact"><span class="k">Current role</span><span class="v">ABL Portfolio Management Analyst &amp; Underwriter<span>US bank · ~5 years in ABL</span></span></div>
-        <div class="fact"><span class="k">Day-to-day</span><span class="v">Credit assessment &amp; risk ratings<span>Covenants · collateral · trend monitoring · CAMs</span></span></div>
-        <div class="fact"><span class="k">Education</span><span class="v">B.Com · PGDM / MBA in Finance<span>CFA Level I — sat November 2026</span></span></div>
+        <div class="fact"><span class="k">Experience</span><span class="v">~5 years in credit underwriting &amp; portfolio management<span>Asset-based / secured lending · Hyderabad, Telangana</span></span></div>
+        <div class="fact"><span class="k">Day-to-day</span><span class="v">Underwriting, monitoring &amp; annual reviews<span>Borrowing base · covenants · grid pricing · trend cards · CAMs</span></span></div>
+        <div class="fact"><span class="k">Education</span><span class="v">PGDM / MBA in Finance — ITM Business School<span>Gold medalist, batch of 2021 · Gold medal, Finance · B.Com</span></span></div>
+        <div class="fact"><span class="k">Writing</span><span class="v">Blog &amp; LinkedIn articles since 2020<span>12 published pieces · 2K LinkedIn followers</span></span></div>
         <div class="fact"><span class="k">Focus</span><span class="v">India fixed income<span>Corporate · NBFC · G-Sec · leveraged · private credit</span></span></div>
-        <div class="fact"><span class="k">Tools</span><span class="v">Excel · Python · AI-assisted research<span>Power Query · GitHub</span></span></div>
+        <div class="fact"><span class="k">Tools</span><span class="v">Excel · Python · AI agents &amp; workflow automation<span>Power Query · GitHub · Capital finance</span></span></div>
+        <div class="fact"><span class="k">Email</span><span class="v"><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a></span></div>
         <div class="fact"><span class="k">Direction</span><span class="v">Credit &amp; fixed-income research<span>Building towards institutional research roles</span></span></div>
       </div>
     </div>
   </div>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>From ABL to bond research</h2><p>What transfers directly, and what each project adds.</p></div>
+    <div class="sec-head"><span class="no">01</span><h2>Experience: ABL underwriting &amp; portfolio management</h2><p>About five years in credit underwriting and portfolio management, centred on asset-based and secured lending — described by the work itself, not by where it was done.</p></div>
+
+    <div class="coverage" style="margin-bottom:18px">
+      <div class="cov"><span class="no">SKILL 01</span><h3>Financial &amp; cash-flow analysis</h3><p>Financial statements, leverage, interest and fixed-charge coverage, liquidity, working-capital cycle, cash-flow conversion and repayment capacity.</p></div>
+      <div class="cov"><span class="no">SKILL 02</span><h3>Collateral &amp; borrowing base</h3><p>Receivables and inventory eligibility, advance rates, reserves, dilution and concentration, appraisals, field examinations, availability and overadvances.</p></div>
+      <div class="cov"><span class="no">SKILL 03</span><h3>Structuring &amp; covenants</h3><p>Facility structure and tenor, security packages and guarantees, financial and reporting covenants, headroom, pricing grids and conditions precedent.</p></div>
+      <div class="cov"><span class="no">SKILL 04</span><h3>Risk rating &amp; downside thinking</h3><p>Internal risk ratings, early-warning indicators, watchlist triggers, stress and sensitivity analysis, and what breaks first when cash flow disappoints.</p></div>
+      <div class="cov"><span class="no">SKILL 05</span><h3>Portfolio monitoring</h3><p>Outstanding and maturity monitoring, borrowing-base and compliance certificates, covenant testing, trend analysis and renewal planning.</p></div>
+      <div class="cov"><span class="no">SKILL 06</span><h3>Modelling, automation &amp; credit writing</h3><p>Excel and Power Query models, Python and AI-assisted workflow automation, and clear credit memoranda that a decision-maker can act on.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="panel">
+        <h3>Underwriting — responsibilities</h3>
+        <p>Assessing a borrower before money goes out, and structuring the facility so the risk is priced and protected.</p>
+        <ul class="check">
+          <li><div><b>Borrower assessment</b> — business model, industry and sector risk, management, financial performance and projections.</div></li>
+          <li><div><b>Repayment analysis</b> — operating cash flow, debt-service capacity, leverage and coverage under base and downside cases.</div></li>
+          <li><div><b>Collateral evaluation</b> — eligible receivables and inventory, advance rates, reserves, concentration limits and liquidation value.</div></li>
+          <li><div><b>Borrowing-base setup</b> — eligibility rules, availability calculation, reporting format and frequency.</div></li>
+          <li><div><b>Facility structuring</b> — limit, tenor, amortisation, security and guarantees, covenants, pricing grid, fees and conditions.</div></li>
+          <li><div><b>Risk rating</b> — assigning and justifying the internal rating, with the key drivers and mitigants stated.</div></li>
+          <li><div><b>Credit memorandum (CAM)</b> — writing the recommendation, risks, mitigants and structure for credit approval.</div></li>
+          <li><div><b>Documentation review</b> — credit agreement terms, covenant definitions, security perfection and closing conditions, with legal and operations.</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Portfolio management — responsibilities</h3>
+        <p>Watching the book after disbursement, so deterioration is caught early and renewals are decided on evidence.</p>
+        <ul class="check">
+          <li><div><b>Outstanding monitoring</b> — due and upcoming items, past-dues, maturities, renewals and expiry tracking.</div></li>
+          <li><div><b>Borrowing-base monitoring</b> — reviewing certificates, eligibility, availability, excess availability and any overadvance.</div></li>
+          <li><div><b>Covenant compliance</b> — testing financial covenants, tracking headroom, and handling breaches, waivers and amendments.</div></li>
+          <li><div><b>Grid pricing</b> — applying leverage-based pricing grids monthly or quarterly, as the agreement requires.</div></li>
+          <li><div><b>Trend cards</b> — monthly borrower trend analysis: sales, margins, leverage, liquidity, collateral and utilisation.</div></li>
+          <li><div><b>Annual reviews</b> — full re-underwriting of the borrower, updated rating, and renew / amend / exit recommendation.</div></li>
+          <li><div><b>Early warning &amp; watchlist</b> — flagging weakening credits, downgrade triggers and action plans before they become losses.</div></li>
+          <li><div><b>Stakeholder coordination</b> — working with relationship, credit approval, legal, operations, appraisal and field-exam teams.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>From ABL to bond research</h2><p>What transfers directly, and what each project adds.</p></div>
     <div class="tbl-wrap"><table>
       <thead><tr><th>ABL craft</th><th>Where it lands in fixed income</th><th>Project that proves it</th></tr></thead>
       <tbody>
@@ -424,8 +608,37 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
     </table></div>
   </div></section>
 
+
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">02</span><h2>The 26-week build</h2><p>Twelve to fifteen hours a week, alongside a full-time job. Each phase ends in something publishable.</p></div>
+    <div class="sec-head"><span class="no">03</span><h2>Recognition &amp; academic work</h2><p>From LinkedIn — honours, papers and projects from the MBA years that still shape the research.</p></div>
+    <div class="split">
+      <div class="panel">
+        <h3>Honours &amp; papers</h3>
+        <p>Presented, published and awarded before the first job.</p>
+        <ul class="writing-list">
+          <li><div><b>Gold Medal — best performer, batch of 2021</b><span>ITM Business School.</span></div><time>Apr 2021</time></li>
+          <li><div><b>Gold Medal — Finance</b><span>Best performer in the Finance department, ITM Business School.</span></div><time>Apr 2021</time></li>
+          <li><div><b>Revive of Economy Slowdown</b><span>Paper presented at CURA, the NIT Warangal management fest.</span></div><time>Feb 2020</time></li>
+          <li><div><b>Role of Business Analysis in Decision Modeling</b><span>Publication, NIT Warangal — New Management Paradigms conference.</span></div><time>31 Jan 2020</time></li>
+          <li><div><b>International Finance Management — best paper</b><span>Sumshodhini, KITS Warangal; also first position, business quiz.</span></div><time>Oct 2019</time></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Projects &amp; leadership</h3>
+        <p>Research projects and roles at ITM Business School.</p>
+        <ul class="check">
+          <li><div><b>Neuroscience of Money (2020).</b> Research on investor behaviour towards the stock market — Generation Y vs Generation Z.</div></li>
+          <li><div><b>Capstone: Private Equity in India.</b> Plus alternative-finance coursework on community-based financial lending.</div></li>
+          <li><div><b>President, “9TM” Club</b> and student coordinator of the placement cell; coordinator of the Finance Club and of batch 2018–19.</div></li>
+          <li><div><b>Certifications:</b> Research Analyst, Securities Operations &amp; Risk Management, and Mutual Fund Distributors certifications, plus Introduction to Corporate Finance and Fundamentals of Digital Marketing.</div></li>
+        </ul>
+        <p style="margin:18px 0 0"><a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">Full profile on LinkedIn ↗</a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>The 26-week build</h2><p>Twelve to fifteen hours a week, alongside a full-time job. Each phase ends in something publishable.</p></div>
     <div class="phases">
       <div class="phase"><span class="wk">Weeks 1–4 · Foundation</span><h3>Market structure &amp; bond maths</h3><p>Yield, duration, convexity, spreads, rating methodologies, corporate debt structures.</p><div class="out"><b>Output</b>Bond-maths workbook + Project 01 issuer selected</div></div>
       <div class="phase"><span class="wk">Weeks 5–9 · Credit research</span><h3>Reading for debt investors</h3><p>Leverage and coverage, cash-flow debt service, capital structure, maturity and recovery analysis.</p><div class="out"><b>Output</b>Project 01 — NBFC credit report</div></div>
@@ -463,7 +676,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <h3>Guardrails</h3>
         <p>The rules that keep AI-assisted research honest.</p>
         <ul class="check">
-          <li><div><b>No confidential inputs.</b> Employer and client information never enters an external AI tool.</div></li>
+          <li><div><b>No confidential inputs.</b> Confidential workplace or client information never enters an external AI tool.</div></li>
           <li><div><b>No invented numbers.</b> If a figure isn't in a public source, it doesn't appear — gaps are labelled as gaps.</div></li>
           <li><div><b>Citations or it didn't happen.</b> Claims trace to a document, page and date.</div></li>
           <li><div><b>Calculations in the open.</b> Formulas live in the published model, not inside a chat.</div></li>
@@ -500,9 +713,12 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
     <div class="contact-box">
       <p class="kicker" style="color:#38b6d3">Contact</p>
       <h2>Talk credit with me.</h2>
-      <p>I'm building towards credit and fixed-income research roles, and I publish the work as I go. If you work in credit research, treasury, rating agencies or fixed-income investing — or you simply disagree with a conclusion in a note — I'd value the conversation. Code, models and project repositories live on GitHub.</p>
+      <p>I'm building towards credit and fixed-income research roles, and I publish the work as I go. If you work in credit research, treasury, rating agencies or fixed-income investing — or you simply disagree with a conclusion in a note — I'd value the conversation. Email me at <a href="mailto:shashidharreddye@gmail.com" style="color:#38b6d3;font-weight:700">shashidharreddye@gmail.com</a>, connect on LinkedIn — where I write for 2K followers — read the blog archive, or find code, models and project repositories on GitHub.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub profile ↗</a>
+        <a class="btn btn-primary" href="mailto:shashidharreddye@gmail.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Read the blog ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub profile ↗</a>
         <a class="btn btn-ghost" href="https://github.com/shashidharenugala/Borrowing-Base-Analyzer" target="_blank" rel="noopener">Borrowing-Base Analyzer ↗</a>
         <button type="button" class="btn btn-ghost" data-nav="research">Read the research</button>
       </div>
@@ -526,7 +742,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <p>The standing disclosures for everything published here.</p>
         <ul class="check">
           <li><div><b>Educational portfolio.</b> Not investment advice, not a research recommendation, not an offer to buy or sell any security.</div></li>
-          <li><div><b>Personal views.</b> Nothing here represents my employer, and no employer or client information is used.</div></li>
+          <li><div><b>Personal views.</b> Everything here is my own work, built only from public sources.</div></li>
           <li><div><b>Public sources, dated.</b> Figures come from the sources cited in each note and age quickly — check the date.</div></li>
           <li><div><b>Do your own work.</b> Verify before acting; bond prices and credit conditions move.</div></li>
         </ul>
@@ -538,8 +754,8 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 
 <footer>
   <div class="wrap">
-    <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio built from public data. It is not investment advice or a recommendation to buy, sell or hold any security, and it does not represent the views of my employer. No confidential employer or client information is used anywhere on this site.</p>
-    <span class="sig">Shashidhar · Fixed Income Research · India</span>
+    <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio built from public data. It is not investment advice or a recommendation to buy, sell or hold any security, and the views are entirely my own. No confidential workplace or client information is used anywhere on this site.</p>
+    <span class="sig">Shashidhar Reddy Enugala · Hyderabad, India<br><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a></span>
   </div>
 </footer>
 
@@ -639,7 +855,7 @@ var PROJECTS = [
     difficulty:"Built & public", effort:"Python · GitHub", tools:["Python","Collateral analysis","Automation"],
     method:["Encode borrowing-base eligibility and advance-rate logic as repeatable code instead of one-off spreadsheets",
             "Version every change on GitHub so the method's evolution is auditable",
-            "Keep it generic and public-data only — no employer or client information"],
+            "Keep it generic and public-data only — no confidential workplace or client information"],
     data:["Synthetic / illustrative inputs only","No confidential borrower data"],
     deliverable:"<b>A public Python repository</b> — proof of the automation mindset I bring from ABL into research tooling.",
     value:"That my analysis is reproducible and tool-built, not just written — recruiters can read the code, not just the claim.",
@@ -786,7 +1002,7 @@ wireCalc("home"); wireCalc("meth");
 renderHome();
 renderResearch();
 var start = (location.hash||"").replace("#","");
-if(["home","research","about","methods","contact"].indexOf(start)>-1) showPage(start);
+if(["home","research","writing","about","methods","contact"].indexOf(start)>-1) showPage(start);
 </script>
 </body>
 </html>

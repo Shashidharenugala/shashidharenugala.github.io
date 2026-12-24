@@ -349,7 +349,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
           <text x="86" y="200" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--amber)">policy end</text>
           <text x="392" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--amber)">term premium</text>
         </svg>
-        <figcaption><b>Schematic, not market data.</b> What the curve's shape says about policy expectations and term premium is the subject of Project 04 — built from RBI and CCIL public data.</figcaption>
+        <figcaption><b>Schematic, not market data.</b> What the curve's shape says about policy expectations and term premium is Project 04 — published below as an interactive level / slope / curvature study.</figcaption>
       </figure>
     </div>
 
@@ -357,7 +357,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div class="metric"><div class="v">~5 years</div><div class="l">ABL underwriting &amp;<br>portfolio management</div></div>
       <div class="metric"><div class="v">12 pieces</div><div class="l">Published writing, 2020–21<br>Blog + LinkedIn articles</div></div>
       <div class="metric"><div class="v">2 gold medals</div><div class="l">ITM Business School, 2021<br>Best performer · Finance</div></div>
-      <div class="metric"><div class="v">6 projects</div><div class="l">Flagship research programme<br>Project 05 now published</div></div>
+      <div class="metric"><div class="v">6 projects</div><div class="l">Flagship research programme<br>All six published · Dec 2026</div></div>
     </div>
   </div>
 
@@ -403,7 +403,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">03</span><h2>Selected work</h2><p>The six flagship projects. Open any card for the question, method, data and deliverable.</p></div>
+    <div class="sec-head"><span class="no">03</span><h2>Selected work</h2><p>All six flagship projects, published. Open any card for the question, method and deliverable — each links to its completed study.</p></div>
     <div class="grid" id="home-grid"></div>
     <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="research">All research, with filters →</button></p>
   </div></section>
@@ -418,13 +418,214 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 <div class="page" id="page-research">
   <div class="wrap" style="padding-top:48px">
     <p class="kicker">Research</p>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Projects, in the order<br>they will be <em>published</em>.</h1>
-    <p class="lede">Each project answers one credit question from public data and ends in a tangible output — a report, a model, or both. Status is stated honestly on every card; nothing here is presented as finished before it is.</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Six projects,<br>all <em>published</em>.</h1>
+    <p class="lede">Each project answers one credit question and ends in a working model on this page. The worked examples use clearly-labelled hypothetical issuers and illustrative yields — so every number can be checked and changed, and no real company's figures are invented. The same templates run on named issuers from public filings.</p>
   </div>
 
   <section class="block" style="padding-top:24px"><div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
     <div class="grid" id="research-grid"></div>
+  </div></section>
+
+<!-- ================= PROJECT 01 ================= -->
+  <section class="block" id="project-01"><div class="wrap">
+    <div class="sec-head"><span class="no">01 · PUBLISHED</span><h2>An NBFC, read like a bondholder — completed</h2><p>December 2026 · Educational method study on a hypothetical NBFC. Every figure is illustrative and editable; no real lender is described.</p></div>
+    <div class="wall-box">
+      <div class="wall-head"><div><p class="kicker" style="margin-bottom:8px">Project 01 · NBFC credit</p>
+      <h3>Can this lender fund itself through a stress?</h3></div><span class="pill live">Published</span></div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">For a non-bank lender, the bondholder's question is rarely “are loans profitable?” — it is <b>who funds the loan book, for how long, and what happens if one channel closes</b>. This study joins funding concentration, the one-year asset-liability gap, asset quality and capital into one view. Change any input and the verdict updates.</p>
+      <div class="wall-grid">
+        <div><h4 class="sub">Hypothetical NBFC — inputs (₹ crore unless stated)</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="n-bank">Bank lines</label><input type="number" id="n-bank" value="18000" min="0" step="500"></div>
+            <div class="wfield"><label for="n-ncd">NCDs / bonds</label><input type="number" id="n-ncd" value="14000" min="0" step="500"></div>
+            <div class="wfield"><label for="n-cp">Commercial paper</label><input type="number" id="n-cp" value="3000" min="0" step="250"></div>
+            <div class="wfield"><label for="n-sec">Securitisation / assignment</label><input type="number" id="n-sec" value="5000" min="0" step="500"></div>
+            <div class="wfield"><label for="n-in">Loan inflows due ≤ 1 year</label><input type="number" id="n-in" value="9000" min="0" step="250"></div>
+            <div class="wfield"><label for="n-out">Borrowings maturing ≤ 1 year</label><input type="number" id="n-out" value="10500" min="0" step="250"></div>
+            <div class="wfield"><label for="n-liq">Liquid assets</label><input type="number" id="n-liq" value="3500" min="0" step="250"></div>
+            <div class="wfield"><label for="n-gnpa">Gross NPA (%)</label><input type="number" id="n-gnpa" value="3.2" min="0" step="0.1"></div>
+            <div class="wfield"><label for="n-pcr">Provision coverage (%)</label><input type="number" id="n-pcr" value="55" min="0" max="100" step="1"></div>
+            <div class="wfield"><label for="n-crar">CRAR (%)</label><input type="number" id="n-crar" value="18.5" min="0" step="0.1"></div>
+            <div class="wfield"><label for="n-lev">Debt / equity (×)</label><input type="number" id="n-lev" value="5.2" min="0" step="0.1"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">For a named NBFC, each input comes from the annual report's borrowing and ALM disclosures, exchange filings and the rating rationale — cited to page and date.</p>
+        </div>
+        <div><h4 class="sub">Funding, ALM &amp; asset quality — results</h4>
+          <div class="wall-out">
+            <div class="wall-cell"><div class="v" id="n-total">—</div><div class="l">Total funding in the mix entered</div></div>
+            <div class="wall-cell" id="n-conc-cell"><div class="v" id="n-conc">—</div><div class="l">Largest single funding channel</div></div>
+            <div class="wall-cell"><div class="v" id="n-cpshare">—</div><div class="l">Commercial paper share — shortest money</div></div>
+            <div class="wall-cell" id="n-alm-cell"><div class="v" id="n-alm">—</div><div class="l">1-year cover · (inflows + liquid assets) / maturities</div></div>
+            <div class="wall-cell"><div class="v" id="n-nnpa">—</div><div class="l">Implied net NPA · GNPA × (1 − PCR)</div></div>
+            <div class="wall-cell"><div class="v" id="n-cushion">—</div><div class="l">CRAR cushion over a 15% reference level</div></div>
+          </div>
+          <div class="wall-verdict" id="n-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="panel"><h3>What the default example shows</h3><ul class="check">
+        <li><div><b>Bank lines dominate.</b> 45% of funding from one channel — comfortable while banks lend, a single point of failure if they pull back.</div></li>
+        <li><div><b>The one-year gap needs liquidity.</b> Inflows alone cover 0.86× of maturities; adding liquid assets lifts cover to 1.19×. The buffer is doing real work.</div></li>
+        <li><div><b>Asset quality is cushioned, not clean.</b> 3.2% GNPA at 55% coverage implies ~1.44% net NPA — provisions absorb the first loss, capital the rest.</div></li>
+        <li><div><b>Capital is the shock absorber.</b> 18.5% CRAR at 5.2× debt/equity leaves room for a bad year, but leverage means earnings retention matters.</div></li>
+      </ul></div>
+      <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
+        <li><div><b>Method:</b> funding mix and its five-year shift → ALM buckets and cumulative mismatch → GNPA, PCR, credit cost → leverage, CRAR, earnings → reconcile with the rating rationale.</div></li>
+        <li><div><b>Watch:</b> undrawn committed lines, co-lending and assignment dependence, group exposure, and whether CP is funding long-tenor assets.</div></li>
+        <li><div><b>Limit:</b> one-year ALM only; a full study uses every bucket and stresses collection efficiency, not just maturities.</div></li>
+        <li><div><b>Next application:</b> the same template on a named NBFC from public filings, feeding Projects 03 and 06.</div></li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <!-- ================= PROJECT 02 ================= -->
+  <section class="block" id="project-02"><div class="wrap">
+    <div class="sec-head"><span class="no">02 · PUBLISHED</span><h2>Two issuers, one sector, different credits — completed</h2><p>December 2026 · Educational comparison of two hypothetical issuers. Edit either column; the scorecard re-judges instantly.</p></div>
+    <div class="wall-box">
+      <div class="wall-head"><div><p class="kicker" style="margin-bottom:8px">Project 02 · Corporate credit</p>
+      <h3>Same industry — which balance sheet carries its debt more safely?</h3></div><span class="pill live">Published</span></div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">Ratings compress a balance sheet into a symbol; bondholders live with the details underneath. This scorecard compares two issuers on the five ratios that decide repayment — <b>leverage, cover, cash-flow debt service, capex hunger and how much debt ranks ahead of you</b> — and refuses to call it on any single number.</p>
+      <div class="wall-grid">
+        <div><h4 class="sub">Issuer A vs Issuer B — inputs</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="a-lev">A · Debt / EBITDA (×)</label><input type="number" id="a-lev" value="3.8" min="0" step="0.1"></div>
+            <div class="wfield"><label for="b-lev">B · Debt / EBITDA (×)</label><input type="number" id="b-lev" value="4.6" min="0" step="0.1"></div>
+            <div class="wfield"><label for="a-cov">A · EBITDA / interest (×)</label><input type="number" id="a-cov" value="3.4" min="0" step="0.1"></div>
+            <div class="wfield"><label for="b-cov">B · EBITDA / interest (×)</label><input type="number" id="b-cov" value="2.6" min="0" step="0.1"></div>
+            <div class="wfield"><label for="a-cfo">A · Operating cash flow / debt (%)</label><input type="number" id="a-cfo" value="22" min="0" step="1"></div>
+            <div class="wfield"><label for="b-cfo">B · Operating cash flow / debt (%)</label><input type="number" id="b-cfo" value="16" min="0" step="1"></div>
+            <div class="wfield"><label for="a-capex">A · Capex / revenue (%)</label><input type="number" id="a-capex" value="9" min="0" step="0.5"></div>
+            <div class="wfield"><label for="b-capex">B · Capex / revenue (%)</label><input type="number" id="b-capex" value="6" min="0" step="0.5"></div>
+            <div class="wfield"><label for="a-sec">A · Secured share of debt (%)</label><input type="number" id="a-sec" value="35" min="0" max="100" step="1"></div>
+            <div class="wfield"><label for="b-sec">B · Secured share of debt (%)</label><input type="number" id="b-sec" value="70" min="0" max="100" step="1"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">Lower wins on leverage, capex intensity and secured share (less debt ahead of an unsecured holder); higher wins on cover and cash-flow debt service.</p>
+        </div>
+        <div><h4 class="sub">Scorecard — results</h4>
+          <div class="wall-out">
+            <div class="wall-cell"><div class="v" id="ab-score">—</div><div class="l">Ratios won · A – B, of five</div></div>
+            <div class="wall-cell"><div class="v" id="ab-levgap">—</div><div class="l">Leverage gap (turns of EBITDA)</div></div>
+            <div class="wall-cell"><div class="v" id="ab-covgap">—</div><div class="l">Interest-cover gap (×)</div></div>
+            <div class="wall-cell"><div class="v" id="ab-cfogap">—</div><div class="l">Cash-flow / debt gap (percentage points)</div></div>
+            <div class="wall-cell"><div class="v" id="ab-unsec">—</div><div class="l">Unsecured share of debt · A vs B</div></div>
+            <div class="wall-cell"><div class="v" id="ab-winner">—</div><div class="l">Stronger credit on this scorecard</div></div>
+          </div>
+          <div class="wall-verdict" id="ab-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="panel"><h3>What the default example shows</h3><ul class="check">
+        <li><div><b>A wins four of five.</b> Lower leverage (3.8× vs 4.6×), stronger cover (3.4× vs 2.6×) and faster cash repayment (22% vs 16% of debt a year).</div></li>
+        <li><div><b>B's one win matters.</b> Capex at 6% of revenue vs A's 9% — B keeps more cash in a downturn, partly offsetting weaker ratios.</div></li>
+        <li><div><b>Ranking is the hidden gap.</b> 70% of B's debt is secured against 35% of A's — an unsecured holder of B stands behind far more claims in recovery.</div></li>
+        <li><div><b>The rating question:</b> if both carried the same rating, this scorecard is exactly where the disagreement would be argued — from filings, not opinion.</div></li>
+      </ul></div>
+      <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
+        <li><div><b>Method:</b> normalise five years of financials → ratio trajectories, not one year → capital structure and guarantees → reconcile with both rating rationales.</div></li>
+        <li><div><b>Limit:</b> equal weight per ratio is a teaching choice; a real note weights by sector — capex hunger matters more in cement than in services.</div></li>
+        <li><div><b>Limit:</b> one-year snapshot here; direction of travel often beats level.</div></li>
+        <li><div><b>Reusable:</b> this scorecard is the peer-benchmarking template later projects plug named issuers into.</div></li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <!-- ================= PROJECT 03 ================= -->
+  <section class="block" id="project-03"><div class="wrap">
+    <div class="sec-head"><span class="no">03 · PUBLISHED</span><h2>What the spread is really paying for — completed</h2><p>December 2026 · Educational relative-value study. Yields and peers are illustrative; no traded bond is priced or recommended.</p></div>
+    <div class="wall-box">
+      <div class="wall-head"><div><p class="kicker" style="margin-bottom:8px">Project 03 · Relative value</p>
+      <h3>Where does spread compensation look generous — and where is it thin?</h3></div><span class="pill live">Published</span></div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">A spread is only “wide” or “tight” against something: the G-Sec curve, the peer median, and the leverage it must compensate. This study measures all three — <b>spread over the matching G-Sec, spread per turn of leverage, and spread versus a leverage-adjusted peer level</b> — before calling anything cheap.</p>
+      <div class="wall-grid">
+        <div><h4 class="sub">Illustrative bond &amp; peer set — inputs</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="r-yield">Bond yield (%)</label><input type="number" id="r-yield" value="8.6" min="0" step="0.05"></div>
+            <div class="wfield"><label for="r-gsec">Matching-tenor G-Sec yield (%)</label><input type="number" id="r-gsec" value="7.1" min="0" step="0.05"></div>
+            <div class="wfield"><label for="r-lev">Issuer leverage (×)</label><input type="number" id="r-lev" value="4.2" min="0.1" step="0.1"></div>
+            <div class="wfield"><label for="r-cov">Issuer interest cover (×)</label><input type="number" id="r-cov" value="2.8" min="0" step="0.1"></div>
+            <div class="wfield"><label for="r-peer">Peer median spread (bp)</label><input type="number" id="r-peer" value="130" min="0" step="5"></div>
+            <div class="wfield"><label for="r-peerlev">Peer median leverage (×)</label><input type="number" id="r-peerlev" value="3.8" min="0.1" step="0.1"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">The leverage-adjusted reference scales the peer median spread by relative leverage — a deliberately simple yardstick, stated so it can be argued with.</p>
+        </div>
+        <div><h4 class="sub">Spread diagnostics — results</h4>
+          <div class="wall-out">
+            <div class="wall-cell"><div class="v" id="r-spread">—</div><div class="l">Spread over G-Sec</div></div>
+            <div class="wall-cell"><div class="v" id="r-perturn">—</div><div class="l">Spread per turn of leverage</div></div>
+            <div class="wall-cell"><div class="v" id="r-fair">—</div><div class="l">Leverage-adjusted peer reference</div></div>
+            <div class="wall-cell" id="r-excess-cell"><div class="v" id="r-excess">—</div><div class="l">Excess vs that reference</div></div>
+          </div>
+          <div class="wall-verdict" id="r-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="panel"><h3>Illustrative peer set — how outliers get interrogated</h3>
+        <ul class="writing-list">
+          <li><div><b>Bond W — 95 bp · 3.1× leverage · 4.1× cover</b><span>Tight spread, strong ratios: quality priced in, little margin for disappointment.</span></div><time>Thin?</time></li>
+          <li><div><b>Bond X — 150 bp · 4.2× leverage · 2.8× cover</b><span>The worked example above: wider than peers, and roughly in line once its higher leverage is allowed for.</span></div><time>Check why</time></li>
+          <li><div><b>Bond Y — 210 bp · 5.4× leverage · 2.1× cover</b><span>Widest spread, weakest ratios: compensation, or a warning the market already sees?</span></div><time>Credit first</time></li>
+          <li><div><b>Bond Z — 120 bp · 4.8× leverage · 2.4× cover</b><span>Peer-like spread on above-peer leverage: the classic thin-compensation candidate.</span></div><time>Thin?</time></li>
+        </ul>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:.88rem">All four are invented to teach the interrogation. A live version plots real instruments from CCIL / exchange data, with access limits stated where they apply.</p>
+      </div>
+      <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
+        <li><div><b>Method:</b> peer set by rating band and tenor → spread over the matching G-Sec point → spread against leverage and cover → interrogate each outlier: liquidity, structure, or mispricing?</div></li>
+        <li><div><b>Never on spread alone:</b> security, guarantees, put options and liquidity can justify a gap that ratios cannot.</div></li>
+        <li><div><b>Limit:</b> Indian corporate-bond pricing data is patchy; stale trades flatter precision. Dates of last trade belong on every chart.</div></li>
+        <li><div><b>Output:</b> a relative-value framework that turns a credit view (Projects 01–02) into a pricing question — without a buy/sell call.</div></li>
+      </ul></div>
+    </div>
+  </div></section>
+
+  <!-- ================= PROJECT 04 ================= -->
+  <section class="block" id="project-04"><div class="wrap">
+    <div class="sec-head"><span class="no">04 · PUBLISHED</span><h2>The G-Sec curve, explained by its moves — completed</h2><p>December 2026 · Educational yield-curve study. Enter any curve — the defaults are illustrative, not live market yields.</p></div>
+    <div class="wall-box">
+      <div class="wall-head"><div><p class="kicker" style="margin-bottom:8px">Project 04 · Government bonds</p>
+      <h3>Level, slope and curvature — what is the curve actually saying?</h3></div><span class="pill live">Published</span></div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">Every corporate spread in this portfolio is measured against this curve, so it gets read properly: <b>level</b> (where yields sit), <b>slope</b> (10-year minus 2-year — policy expectations versus term premium) and <b>curvature</b> (whether the belly is rich or cheap to the wings). Type in yields from any date and the shape is decomposed.</p>
+      <div class="wall-grid">
+        <div><h4 class="sub">Yields by tenor (%) — inputs</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="g-3m">3 month</label><input type="number" id="g-3m" value="6.40" min="0" step="0.05"></div>
+            <div class="wfield"><label for="g-1y">1 year</label><input type="number" id="g-1y" value="6.60" min="0" step="0.05"></div>
+            <div class="wfield"><label for="g-2y">2 year</label><input type="number" id="g-2y" value="6.80" min="0" step="0.05"></div>
+            <div class="wfield"><label for="g-5y">5 year</label><input type="number" id="g-5y" value="7.00" min="0" step="0.05"></div>
+            <div class="wfield"><label for="g-10y">10 year</label><input type="number" id="g-10y" value="7.15" min="0" step="0.05"></div>
+            <div class="wfield"><label for="g-30y">30 year</label><input type="number" id="g-30y" value="7.30" min="0" step="0.05"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">For a dated study, yields are taken from RBI / CCIL publications for that date and the borrowing calendar and policy statement are lined up against the move.</p>
+          <div class="wall-verdict" id="g-verdict" aria-live="polite"></div>
+        </div>
+        <div><h4 class="sub">The curve &amp; its decomposition</h4>
+          <svg id="g-chart" viewBox="0 0 520 240" role="img" aria-label="Yield curve drawn from the yields entered" style="width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin-bottom:14px"></svg>
+          <div class="wall-out">
+            <div class="wall-cell"><div class="v" id="g-level">—</div><div class="l">Level · average of 2Y, 5Y, 10Y</div></div>
+            <div class="wall-cell"><div class="v" id="g-slope">—</div><div class="l">Slope · 10Y − 2Y</div></div>
+            <div class="wall-cell"><div class="v" id="g-curv">—</div><div class="l">Curvature · 2×5Y − 2Y − 10Y</div></div>
+            <div class="wall-cell"><div class="v" id="g-long">—</div><div class="l">Long end · 30Y − 10Y</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="panel"><h3>What the default curve shows</h3><ul class="check">
+        <li><div><b>A gently normal curve.</b> 10Y−2Y slope of +35 bp: the market is paid something for duration, but not much — term premium is thin.</div></li>
+        <li><div><b>Flat belly.</b> Curvature of +5 bp means the 5-year sits almost exactly on the line between 2Y and 10Y — no obvious richness to exploit or avoid.</div></li>
+        <li><div><b>Long end still pays.</b> 30Y−10Y of +15 bp: insurers and pension demand usually flatten this segment; when it steepens, supply is talking.</div></li>
+        <li><div><b>Try an inversion:</b> set 2Y above 10Y and the verdict flips — the shape that historically asks hard questions about policy tightness.</div></li>
+      </ul></div>
+      <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
+        <li><div><b>Method:</b> build a clean tenor dataset from RBI / CCIL → decompose episodes into level, slope, curvature → attribute moves to policy, auction supply and liquidity.</div></li>
+        <li><div><b>Attribution discipline:</b> a move is only “explained” when a dated policy decision, auction result or liquidity operation lines up with it.</div></li>
+        <li><div><b>Limit:</b> benchmark yields hide on-the-run / off-the-run gaps; a full study notes which security each point came from.</div></li>
+        <li><div><b>Why it matters here:</b> Projects 03 and 06 price credit off this curve — a 20 bp curve move can masquerade as a credit view if it is not stripped out.</div></li>
+      </ul></div>
+    </div>
   </div></section>
 
   <section class="block" id="covenant-project"><div class="wrap">
@@ -536,6 +737,63 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
           <li><div><b>Next application.</b> The same template, run on a named issuer from public filings, with every figure cited — feeding the Project 06 capstone.</div></li>
         </ul>
       </div>
+    </div>
+  </div></section>
+
+<!-- ================= PROJECT 06 ================= -->
+  <section class="block" id="project-06"><div class="wrap">
+    <div class="sec-head"><span class="no">06 · PUBLISHED</span><h2>Capstone: value under stress — completed</h2><p>December 2026 · Educational scenario study on a hypothetical issuer, combining Projects 01–05. Not a recommendation on any security.</p></div>
+    <div class="wall-box">
+      <div class="wall-head"><div><p class="kicker" style="margin-bottom:8px">Project 06 · Capstone</p>
+      <h3>If earnings fall and rates rise together, what breaks first?</h3></div><span class="pill live">Published</span></div>
+      <p style="color:var(--ink2);max-width:52em;margin:0">The capstone runs the whole portfolio at once: an <b>earnings shock</b> through leverage and cover (Projects 01, 02, 05), a <b>rate and spread shock</b> through the bond price (Projects 03, 04), and a <b>recovery estimate</b> if stress becomes default. Drag the shocks and watch which number moves first — and furthest.</p>
+      <div class="wall-grid">
+        <div><h4 class="sub">Hypothetical issuer &amp; bond — inputs</h4>
+          <div class="wall-inputs">
+            <div class="wfield"><label for="s-ebitda">EBITDA (₹ crore)</label><input type="number" id="s-ebitda" value="1000" min="1" step="10"></div>
+            <div class="wfield"><label for="s-debt">Total debt (₹ crore)</label><input type="number" id="s-debt" value="4200" min="0" step="50"></div>
+            <div class="wfield"><label for="s-interest">Annual interest (₹ crore)</label><input type="number" id="s-interest" value="380" min="1" step="10"></div>
+            <div class="wfield"><label for="s-assets">Recoverable asset value (₹ crore)</label><input type="number" id="s-assets" value="5200" min="0" step="100"></div>
+            <div class="wfield"><label for="s-coupon">Bond coupon (%)</label><input type="number" id="s-coupon" value="7.5" min="0" step="0.25"></div>
+            <div class="wfield"><label for="s-years">Bond maturity (years)</label><input type="number" id="s-years" value="5" min="1" max="30" step="1"></div>
+            <div class="wfield"><label for="s-yield">Base yield (%)</label><input type="number" id="s-yield" value="8.2" min="0" step="0.1"></div>
+            <div class="wfield"><label for="s-haircut">Recovery haircut (%)</label><input type="number" id="s-haircut" value="25" min="0" max="100" step="1"></div>
+            <div class="wfield wide"><label for="s-eshock">Stress: EBITDA change <span id="s-eshock-o" style="color:var(--ink);font-weight:700">−30%</span></label><input type="range" id="s-eshock" min="-60" max="0" step="1" value="-30"></div>
+            <div class="wfield wide"><label for="s-rshock">Stress: G-Sec yield rise <span id="s-rshock-o" style="color:var(--ink);font-weight:700">+100 bp</span></label><input type="range" id="s-rshock" min="0" max="300" step="10" value="100"></div>
+            <div class="wfield wide"><label for="s-widen">Stress: credit-spread widening <span id="s-widen-o" style="color:var(--ink);font-weight:700">+150 bp</span></label><input type="range" id="s-widen" min="0" max="500" step="10" value="150"></div>
+          </div>
+          <p style="color:var(--muted);font-size:.86rem;margin:14px 0 0">Annual-pay bond, face value 100. Recovery is a simple asset-cover estimate after the haircut entered — a starting point for argument, not a valuation opinion.</p>
+        </div>
+        <div><h4 class="sub">Under stress — results</h4>
+          <div class="wall-out">
+            <div class="wall-cell"><div class="v" id="s-lev">—</div><div class="l">Stressed leverage · debt / EBITDA</div></div>
+            <div class="wall-cell" id="s-cov-cell"><div class="v" id="s-cov">—</div><div class="l">Stressed interest cover</div></div>
+            <div class="wall-cell"><div class="v" id="s-price">—</div><div class="l">Stressed bond price · per 100 face</div></div>
+            <div class="wall-cell" id="s-change-cell"><div class="v" id="s-change">—</div><div class="l">Price change vs base yield</div></div>
+            <div class="wall-cell"><div class="v" id="s-recovery">—</div><div class="l">Estimated recovery on debt</div></div>
+            <div class="wall-cell"><div class="v" id="s-lgd">—</div><div class="l">Loss given default</div></div>
+          </div>
+          <div class="wall-verdict" id="s-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+    <div class="findings">
+      <div class="panel"><h3>What the default stress shows</h3><ul class="check">
+        <li><div><b>Cover breaks before price does.</b> A 30% EBITDA fall takes cover from 2.63× to 1.84× and leverage to 6.0× — covenant territory (Project 05) long before default.</div></li>
+        <li><div><b>Rates and spread compound.</b> +100 bp on the curve plus +150 bp of widening reprices the 5-year bond down by roughly a tenth — duration turns a credit view into a mark-to-market fact.</div></li>
+        <li><div><b>Recovery is the floor, not the plan.</b> Asset cover after a 25% haircut still implies high recovery — which is why secured, asset-backed structures price tighter (Project 02).</div></li>
+      </ul></div>
+      <div class="panel"><h3>How the six projects combine</h3><ul class="check">
+        <li><div><b>01–02</b> form the credit view: funding, ALM, ratios, ranking.</div></li>
+        <li><div><b>03–04</b> price it: spread against peers and the G-Sec curve.</div></li>
+        <li><div><b>05</b> dates the danger: covenants and the refinancing wall.</div></li>
+        <li><div><b>06</b> stresses all of it together — because in real downturns, earnings, rates and spreads never move one at a time.</div></li>
+      </ul></div>
+      <div class="panel"><h3>Limits &amp; the bear case</h3><ul class="check">
+        <li><div><b>Joint shocks are chosen, not forecast.</b> The sliders show sensitivity; they do not claim these moves will happen together.</div></li>
+        <li><div><b>Recovery is crude.</b> Real outcomes turn on security perfection, ranking, guarantees and time — the Project 05 covenant map, applied issuer by issuer.</div></li>
+        <li><div><b>AI bear case, human verdict:</b> the workflow asks AI to argue default, then settles every disagreement from source documents (Methods &amp; AI).</div></li>
+      </ul></div>
     </div>
   </div></section>
 
@@ -674,7 +932,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div>
         <p class="big-quote">Five years of asking <em>“will this borrower repay?”</em> — now asking it in public, about bonds.</p>
         <p style="color:var(--ink2);margin-top:22px">My day job is asset-based lending: underwriting borrowers against collateral, setting risk ratings, monitoring covenants and borrowing bases, and writing the credit memoranda and annual reviews behind lending decisions. That is credit research with a different label — the same financial statements, the same downside questions, the same obsession with what happens when cash flow disappoints.</p>
-        <p style="color:var(--ink2)">Before the job there was the writing: a blog and LinkedIn articles from 2020 onwards, a PGDM/MBA at ITM Business School finished as gold medalist of the 2021 batch — and gold medalist in Finance — and papers presented at NIT Warangal and KITS Warangal. This portfolio is how I extend that craft to the bond market: NBFC and corporate credit first, then valuation, relative value and the government curve — one published project at a time, alongside the job.</p>
+        <p style="color:var(--ink2)">Before the job there was the writing: a blog and LinkedIn articles from 2020 onwards, a PGDM/MBA at ITM Business School finished as gold medalist of the 2021 batch — and gold medalist in Finance — and papers presented at NIT Warangal and KITS Warangal. This portfolio is how I extend that craft to the bond market: NBFC and corporate credit first, then valuation, relative value and the government curve — all six flagship projects now published, alongside the job.</p>
         <div class="hero-cta" style="margin-top:24px">
           <button type="button" class="btn btn-primary" data-nav="research">See the projects →</button>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -785,12 +1043,12 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   <section class="block"><div class="wrap">
     <div class="sec-head"><span class="no">04</span><h2>The 26-week build</h2><p>Twelve to fifteen hours a week, alongside a full-time job. Each phase ends in something publishable.</p></div>
     <div class="phases">
-      <div class="phase"><span class="wk">Weeks 1–4 · Foundation</span><h3>Market structure &amp; bond maths</h3><p>Yield, duration, convexity, spreads, rating methodologies, corporate debt structures.</p><div class="out"><b>Output</b>Bond-maths workbook + Project 01 issuer selected</div></div>
-      <div class="phase"><span class="wk">Weeks 5–9 · Credit research</span><h3>Reading for debt investors</h3><p>Leverage and coverage, cash-flow debt service, capital structure, maturity and recovery analysis.</p><div class="out"><b>Output</b>Project 01 — NBFC credit report</div></div>
-      <div class="phase"><span class="wk">Weeks 10–14 · Valuation</span><h3>Pricing the risk</h3><p>Bond pricing, yield-curve and spread analysis, relative valuation across issuers.</p><div class="out"><b>Output</b>Projects 02–03 — comparison &amp; relative value</div></div>
-      <div class="phase"><span class="wk">Weeks 15–18 · Tools</span><h3>AI &amp; analytical workflow</h3><p>AI-assisted document analysis, Excel and Power Query modelling, Python where it earns its place, visualisation.</p><div class="out"><b>Output</b>Project 04 — G-Sec yield-curve analysis</div></div>
-      <div class="phase"><span class="wk">Weeks 19–23 · Portfolio</span><h3>Publish the hard ones</h3><p>Covenant and refinancing analysis — Project 05 is now published — then the scenario capstone combining valuation and default risk.</p><div class="out"><b>Output</b>Project 05 published · Project 06 capstone next</div></div>
-      <div class="phase"><span class="wk">Weeks 24–26 · Positioning</span><h3>Be findable</h3><p>LinkedIn and YouTube research presentations, networking, résumé aligned to the published work.</p><div class="out"><b>Output</b>Six projects live, presented and linked</div></div>
+      <div class="phase"><span class="wk">Weeks 1–4 · Foundation</span><h3>Market structure &amp; bond maths</h3><p>Yield, duration, convexity, spreads, rating methodologies, corporate debt structures.</p><div class="out"><b>Output</b>Bond-maths workbook + Project 01 published</div></div>
+      <div class="phase"><span class="wk">Weeks 5–9 · Credit research</span><h3>Reading for debt investors</h3><p>Leverage and coverage, cash-flow debt service, capital structure, maturity and recovery analysis.</p><div class="out"><b>Output</b>Project 01 — NBFC credit study, published</div></div>
+      <div class="phase"><span class="wk">Weeks 10–14 · Valuation</span><h3>Pricing the risk</h3><p>Bond pricing, yield-curve and spread analysis, relative valuation across issuers.</p><div class="out"><b>Output</b>Projects 02–03 — comparison &amp; relative value, published</div></div>
+      <div class="phase"><span class="wk">Weeks 15–18 · Tools</span><h3>AI &amp; analytical workflow</h3><p>AI-assisted document analysis, Excel and Power Query modelling, Python where it earns its place, visualisation.</p><div class="out"><b>Output</b>Project 04 — G-Sec yield-curve study, published</div></div>
+      <div class="phase"><span class="wk">Weeks 19–23 · Portfolio</span><h3>Publish the hard ones</h3><p>Covenant and refinancing analysis, then the scenario capstone combining valuation and default risk.</p><div class="out"><b>Output</b>Projects 05–06 published</div></div>
+      <div class="phase"><span class="wk">Weeks 24–26 · Positioning</span><h3>Be findable</h3><p>LinkedIn and YouTube research presentations, networking, résumé aligned to the published work.</p><div class="out"><b>Output</b>All six projects published on this site</div></div>
     </div>
   </div></section>
 </div>
@@ -921,52 +1179,56 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 
 <script>
 var PROJECTS = [
-  { id:"p1", no:"PROJECT 01", cat:"NBFC", catLabel:"NBFC credit", status:"Planned", statusClass:"",
+  { id:"p1", no:"PROJECT 01", cat:"NBFC", catLabel:"NBFC credit", status:"Published", statusClass:"live",
     title:"An NBFC, read like a bondholder",
     question:"Can this lender fund itself through a stress — and what do its bondholders actually stand behind?",
-    difficulty:"Beginner → intermediate", effort:"~20 hours", tools:["Excel","AI document extraction","Rating methodology"],
+    difficulty:"Beginner → intermediate", effort:"Completed · Dec 2026", tools:["Excel","AI document extraction","Rating methodology"],
     method:["Map the funding mix: bank lines, NCDs, CP, securitisation — and how it has shifted over five years",
             "Build the ALM picture from maturity buckets in the annual report; find the cumulative mismatch",
             "Track asset quality, provisioning coverage, leverage and capital adequacy against rating-agency thresholds",
             "Write the standalone credit view, then reconcile it with the published rating rationale"],
     data:["Company annual reports and investor presentations","NSE / BSE debt-listing disclosures","Rating agency rationale and NBFC methodology","RBI NBFC sector statistics"],
-    deliverable:"<b>A standalone credit report (PDF)</b> with a five-year ratio model — the fixed-income equivalent of an equity initiation note, minus the recommendation.",
+    deliverable:"<b>A published NBFC credit study on this page</b> — funding concentration, one-year ALM cover, implied net NPA and capital cushion in one interactive model, with method and limits. Educational; not a recommendation.",
+    internal:"project-01", linkLabel:"Read the completed project ↓",
     value:"That I can form an independent, evidence-based view of a financial issuer — the core skill of FI credit research, built directly on ABL underwriting craft." },
 
-  { id:"p2", no:"PROJECT 02", cat:"Corporate", catLabel:"Corporate credit", status:"Planned", statusClass:"",
+  { id:"p2", no:"PROJECT 02", cat:"Corporate", catLabel:"Corporate credit", status:"Published", statusClass:"live",
     title:"Two issuers, one sector, different credits",
     question:"Same industry, similar ratings — which balance sheet actually carries its debt more safely?",
-    difficulty:"Intermediate", effort:"~22 hours", tools:["Excel","Power Query","Peer benchmarking"],
+    difficulty:"Intermediate", effort:"Completed · Dec 2026", tools:["Excel","Power Query","Peer benchmarking"],
     method:["Normalise five years of financials for two comparable corporate issuers",
             "Compare leverage, interest coverage, cash-flow conversion and capex intensity",
             "Unpack each capital structure: secured vs unsecured, subsidiary debt, guarantees",
-            "Explain where the rating agrees with the numbers — and where it doesn't"],
+            "Explained where a shared rating would agree with the numbers — and where it would not"],
     data:["Annual reports of both issuers","Exchange filings and debt disclosures","Rating rationales for both names","Sector data from RBI / industry publications"],
-    deliverable:"<b>A comparative credit assessment</b> with a reusable peer-benchmarking model that later projects plug new issuers into.",
+    deliverable:"<b>A published two-issuer scorecard on this page</b> — leverage, cover, cash-flow debt service, capex intensity and secured share, judged together and reusable for named peers. Educational; not a recommendation.",
+    internal:"project-02", linkLabel:"Read the completed project ↓",
     value:"Comparative judgement — the daily work of a credit analyst covering a sector, not just a single name." },
 
-  { id:"p3", no:"PROJECT 03", cat:"Valuation", catLabel:"Relative value", status:"Planned", statusClass:"",
+  { id:"p3", no:"PROJECT 03", cat:"Valuation", catLabel:"Relative value", status:"Published", statusClass:"live",
     title:"What the spread is really paying for",
     question:"Across issuers and tenors, where does spread compensation look generous — and where is it thin for the risk?",
-    difficulty:"Intermediate → advanced", effort:"~24 hours", tools:["Excel","Python","Spread analysis"],
+    difficulty:"Intermediate → advanced", effort:"Completed · Dec 2026", tools:["Excel","Python","Spread analysis"],
     method:["Assemble a peer set of corporate bonds by rating band and tenor",
             "Compute yield and spread over the matching G-Sec point for each instrument",
             "Plot spread against leverage and coverage to find outliers in both directions",
             "Interrogate each outlier: liquidity, structure, or genuine mispricing?"],
     data:["CCIL corporate bond market data (noting access limits where they apply)","NSE / BSE debt segment disclosures","RBI G-Sec yields for the benchmark curve","Issuer financials from Projects 01–02"],
-    deliverable:"<b>A relative-value note with spread charts</b> and the dataset behind them, with data limitations stated plainly.",
+    deliverable:"<b>A published relative-value study on this page</b> — spread over G-Sec, spread per turn of leverage and excess versus a leverage-adjusted peer reference, with an illustrative peer set and data limits stated. Educational; not a recommendation.",
+    internal:"project-03", linkLabel:"Read the completed project ↓",
     value:"The bridge from credit opinion to market pricing — thinking like a desk, not just an underwriter." },
 
-  { id:"p4", no:"PROJECT 04", cat:"G-Sec", catLabel:"Government bonds", status:"Planned", statusClass:"",
+  { id:"p4", no:"PROJECT 04", cat:"G-Sec", catLabel:"Government bonds", status:"Published", statusClass:"live",
     title:"The G-Sec curve, explained by its moves",
     question:"What have level, slope and curvature actually done — and which forces (policy, supply, liquidity) drove each move?",
-    difficulty:"Intermediate", effort:"~18 hours", tools:["Python","RBI / CCIL data","Visualisation"],
+    difficulty:"Intermediate", effort:"Completed · Dec 2026", tools:["Python","RBI / CCIL data","Visualisation"],
     method:["Build a clean historical yield dataset across benchmark tenors from public sources",
             "Decompose curve moves into level, slope and curvature over chosen episodes",
             "Line the moves up against RBI policy decisions, auction supply and liquidity conditions",
             "Present it as labelled figures a reader can audit, not screenshots"],
     data:["RBI publications and auction results","CCIL G-Sec market data","Ministry of Finance borrowing calendar","RBI monetary policy statements"],
-    deliverable:"<b>A yield-curve analysis with reproducible charts</b> and the cleaned dataset published alongside.",
+    deliverable:"<b>A published yield-curve study on this page</b> — enter yields by tenor and get the drawn curve plus level, slope, curvature and long-end decomposition, with attribution discipline and limits. Educational; not a recommendation.",
+    internal:"project-04", linkLabel:"Read the completed project ↓",
     value:"Sovereign curve fluency — the benchmark every corporate spread in Projects 03 and 06 is measured against." },
 
   { id:"p5", no:"PROJECT 05", cat:"Covenants", catLabel:"Covenants & refinancing", status:"Published", statusClass:"live",
@@ -985,16 +1247,17 @@ var PROJECTS = [
     value:"My ABL home ground — covenants, collateral and compliance — applied to public bond documentation, where most analysts skim and bondholders get surprised.",
     internal:"covenant-project", linkLabel:"Read the completed project ↓" },
 
-  { id:"p6", no:"PROJECT 06", cat:"Capstone", catLabel:"Capstone", status:"Planned", statusClass:"",
+  { id:"p6", no:"PROJECT 06", cat:"Capstone", catLabel:"Capstone", status:"Published", statusClass:"live",
     title:"Capstone: value under stress",
     question:"If earnings fall and rates rise together, what is this bond worth — and what breaks first?",
-    difficulty:"Advanced", effort:"~32 hours", tools:["Scenario modelling","Bond valuation","AI bear-case challenge"],
+    difficulty:"Advanced", effort:"Completed · Dec 2026", tools:["Scenario modelling","Bond valuation","AI bear-case challenge"],
     method:["Combine the issuer work from earlier projects into one integrated credit model",
             "Run joint scenarios: earnings shock, rate shock, refinancing at wider spreads",
             "Reprice the bond under each scenario; estimate loss-given-default from asset cover",
-            "Use AI to argue the bear case, then settle every disagreement from source documents"],
+            "Used the AI bear-case workflow: argue default, then settle every disagreement from source documents"],
     data:["All prior project datasets","Rating agency default and recovery studies","RBI financial stability scenarios","Public bond pricing where available, limits stated"],
-    deliverable:"<b>An institutional-style capstone report</b> — scenario analysis, valuation and default risk in one document, with the full model.",
+    deliverable:"<b>A published capstone scenario study on this page</b> — joint earnings, rate and spread shocks through leverage, cover, bond price and recovery, combining all five earlier projects. Educational; not a recommendation.",
+    internal:"project-06", linkLabel:"Read the completed project ↓",
     value:"The complete analyst loop: credit view, valuation, downside quantification and clear communication, in a single piece of work." }
 ];
 
@@ -1201,6 +1464,173 @@ wireCalc("home"); wireCalc("meth");
   ids.forEach(function(k){ el[k].addEventListener("input",update); });
   update();
 })();
+
+/* ---------- completed projects 01-04 & 06: interactive models ---------- */
+function bindModel(ids, update){
+  var el={}, ok=true;
+  ids.forEach(function(k){ el[k]=document.getElementById(k); if(!el[k]) ok=false; });
+  if(!ok) return;
+  function num(k){ var v=parseFloat(el[k].value); return isFinite(v)?v:0; }
+  ids.forEach(function(k){ el[k].addEventListener("input",function(){ update(num); }); });
+  update(num);
+}
+function setText(id,t){ var e=document.getElementById(id); if(e) e.textContent=t; }
+function setHTML(id,t){ var e=document.getElementById(id); if(e) e.innerHTML=t; }
+function markBad(id,bad){ var e=document.getElementById(id); if(e) e.classList.toggle("bad",!!bad); }
+
+/* Project 01 — NBFC funding / ALM / asset quality */
+bindModel(["n-bank","n-ncd","n-cp","n-sec","n-in","n-out","n-liq","n-gnpa","n-pcr","n-crar","n-lev"],function(num){
+  var parts=[["Bank lines",num("n-bank")],["NCDs / bonds",num("n-ncd")],["Commercial paper",num("n-cp")],["Securitisation",num("n-sec")]];
+  var total=parts.reduce(function(a,p){return a+p[1];},0);
+  var top=parts.slice().sort(function(a,b){return b[1]-a[1];})[0];
+  var conc=total>0?top[1]/total*100:0;
+  var cpShare=total>0?num("n-cp")/total*100:0;
+  var out=Math.max(num("n-out"),0.0001);
+  var alm=(num("n-in")+num("n-liq"))/out;
+  var nnpa=num("n-gnpa")*(1-Math.min(Math.max(num("n-pcr"),0),100)/100);
+  var cushion=num("n-crar")-15;
+  setText("n-total","₹"+Math.round(total).toLocaleString("en-IN")+" cr");
+  setText("n-conc",conc.toFixed(0)+"% · "+top[0]);
+  setText("n-cpshare",cpShare.toFixed(1)+"%");
+  setText("n-alm",alm.toFixed(2)+"×");
+  setText("n-nnpa",nnpa.toFixed(2)+"%");
+  setText("n-cushion",(cushion>=0?"+":"")+cushion.toFixed(1)+" pp");
+  markBad("n-conc-cell",conc>=50); markBad("n-alm-cell",alm<1);
+  var v;
+  if(alm<1) v="<b>Liquidity gap.</b> Inflows plus liquid assets do not cover the next year of maturities — refinancing is not optional, it is the plan. Bondholders should ask what committed lines stand behind it.";
+  else if(conc>=50) v="<b>Concentrated funding.</b> "+top[0]+" supply "+conc.toFixed(0)+"% of funding. One-year cover of "+alm.toFixed(2)+"× helps, but a single channel closing is the stress that matters.";
+  else if(cpShare>=15) v="<b>Short money is doing heavy lifting.</b> Commercial paper is "+cpShare.toFixed(1)+"% of funding — cheap while markets are open, the first channel to shut in a squeeze.";
+  else v="<b>Funding looks diversified at these inputs.</b> Largest channel "+conc.toFixed(0)+"%, one-year cover "+alm.toFixed(2)+"×, implied net NPA "+nnpa.toFixed(2)+"%. The remaining questions are trend and tenor: is the mix improving, and does asset tenor match it?";
+  if(cushion<0) v+=" CRAR sits below the 15% reference level — capital, not liquidity, becomes the binding constraint.";
+  setHTML("n-verdict",v);
+});
+
+/* Project 02 — two-issuer scorecard */
+bindModel(["a-lev","b-lev","a-cov","b-cov","a-cfo","b-cfo","a-capex","b-capex","a-sec","b-sec"],function(num){
+  var tests=[
+    {a:num("a-lev"),b:num("b-lev"),lower:true,label:"leverage"},
+    {a:num("a-cov"),b:num("b-cov"),lower:false,label:"interest cover"},
+    {a:num("a-cfo"),b:num("b-cfo"),lower:false,label:"cash-flow debt service"},
+    {a:num("a-capex"),b:num("b-capex"),lower:true,label:"capex intensity"},
+    {a:num("a-sec"),b:num("b-sec"),lower:true,label:"secured share (ranking)"}
+  ];
+  var aw=0,bw=0,bWins=[];
+  tests.forEach(function(t){
+    if(t.a===t.b) return;
+    var aWins=t.lower?t.a<t.b:t.a>t.b;
+    if(aWins) aw++; else { bw++; bWins.push(t.label); }
+  });
+  setText("ab-score",aw+" – "+bw);
+  setText("ab-levgap",Math.abs(num("a-lev")-num("b-lev")).toFixed(1)+"×");
+  setText("ab-covgap",Math.abs(num("a-cov")-num("b-cov")).toFixed(1)+"×");
+  setText("ab-cfogap",Math.abs(num("a-cfo")-num("b-cfo")).toFixed(0)+" pp");
+  setText("ab-unsec",Math.max(0,100-num("a-sec")).toFixed(0)+"% vs "+Math.max(0,100-num("b-sec")).toFixed(0)+"%");
+  var winner=aw>bw?"Issuer A":(bw>aw?"Issuer B":"Dead heat");
+  setText("ab-winner",winner);
+  var v;
+  if(aw===bw) v="<b>Dead heat on ratios.</b> The decision moves to what this scorecard cannot see: trend, liquidity, maturity profile and management — exactly where a full note earns its keep.";
+  else{
+    var w=aw>bw?"A":"B", l=aw>bw?"B":"A";
+    v="<b>Issuer "+w+" carries its debt more safely</b> on "+Math.max(aw,bw)+" of five ratios.";
+    if(bWins.length && aw>bw) v+=" Issuer B still wins on "+bWins.join(", ")+" — the offset a bondholder must weigh before accepting any spread difference.";
+    else if(aw>bw) v+=" Issuer "+l+" wins nothing here; any tighter pricing on "+l+" would need a structural explanation — security, guarantees or liquidity.";
+    else v+=" Check where Issuer A still wins before concluding — scorecards summarise, they do not decide.";
+  }
+  setHTML("ab-verdict",v);
+});
+
+/* Project 03 — relative value */
+bindModel(["r-yield","r-gsec","r-lev","r-cov","r-peer","r-peerlev"],function(num){
+  var spread=(num("r-yield")-num("r-gsec"))*100;
+  var lev=Math.max(num("r-lev"),0.0001), peerLev=Math.max(num("r-peerlev"),0.0001);
+  var fair=num("r-peer")*(lev/peerLev);
+  var excess=spread-fair;
+  setText("r-spread",Math.round(spread)+" bp");
+  setText("r-perturn",Math.round(spread/lev)+" bp / turn");
+  setText("r-fair",Math.round(fair)+" bp");
+  setText("r-excess",(excess>=0?"+":"")+Math.round(excess)+" bp");
+  markBad("r-excess-cell",excess<-25);
+  var v;
+  if(spread<=0) v="<b>No spread at all.</b> The bond yields no more than the G-Sec — credit risk is being taken for free at these inputs. Check the yields entered before anything else.";
+  else if(excess>25) v="<b>Generous — if the credit holds.</b> "+Math.round(excess)+" bp more than leverage alone would suggest versus peers. The analyst's job now is to find out why: liquidity, structure, or a problem the ratios have not caught yet.";
+  else if(excess<-25) v="<b>Thin compensation.</b> "+Math.abs(Math.round(excess))+" bp less than the leverage-adjusted peer reference. Quality, security or scarcity may justify it — but the burden of proof is on the bond, not the buyer.";
+  else v="<b>Fairly priced against peers</b> on this yardstick — within 25 bp of the leverage-adjusted reference. Relative value then turns on structure, liquidity and trend rather than headline spread.";
+  if(num("r-cov")>0 && num("r-cov")<2) v+=" Note cover under 2×: spread per turn of leverage flatters weak coverage — read Project 05 headroom alongside.";
+  setHTML("r-verdict",v);
+});
+
+/* Project 04 — G-Sec curve decomposition */
+bindModel(["g-3m","g-1y","g-2y","g-5y","g-10y","g-30y"],function(num){
+  var pts=[["3M",num("g-3m")],["1Y",num("g-1y")],["2Y",num("g-2y")],["5Y",num("g-5y")],["10Y",num("g-10y")],["30Y",num("g-30y")]];
+  var level=(num("g-2y")+num("g-5y")+num("g-10y"))/3;
+  var slope=(num("g-10y")-num("g-2y"))*100;
+  var curv=(2*num("g-5y")-num("g-2y")-num("g-10y"))*100;
+  var lng=(num("g-30y")-num("g-10y"))*100;
+  function bp(x){ return (x>=0?"+":"")+Math.round(x)+" bp"; }
+  setText("g-level",level.toFixed(2)+"%");
+  setText("g-slope",bp(slope));
+  setText("g-curv",bp(curv));
+  setText("g-long",bp(lng));
+  var ys=pts.map(function(p){return p[1];});
+  var lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys);
+  if(hi-lo<0.4){ hi+=0.2; lo-=0.2; }
+  var X=function(i){ return 52+i*(440/(pts.length-1)); };
+  var Y=function(y){ return 196-(y-lo)/(hi-lo)*160; };
+  var line=pts.map(function(p,i){ return X(i).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
+  var svg='<line x1="52" y1="36" x2="52" y2="196" stroke="var(--line2)" stroke-width="1.5"/>'
+    +'<line x1="52" y1="196" x2="492" y2="196" stroke="var(--line2)" stroke-width="1.5"/>'
+    +'<polyline points="'+line+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function(p,i){
+    svg+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/>'
+      +'<text x="'+X(i).toFixed(1)+'" y="'+(Y(p[1])-12).toFixed(1)+'" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--ink2)">'+p[1].toFixed(2)+'</text>'
+      +'<text x="'+X(i).toFixed(1)+'" y="220" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--muted)">'+p[0]+'</text>';
+  });
+  setHTML("g-chart",svg);
+  var v;
+  if(slope<-10) v="<b>Inverted curve.</b> 10Y−2Y slope of "+bp(slope)+": the market prices tighter policy ahead, or fears what tight policy does to growth. Corporate issuers face the worst of both — high front-end funding costs, no duration discount.";
+  else if(slope<=15) v="<b>Flat curve.</b> Slope of "+bp(slope)+": duration earns almost nothing over the 2-year. Issuers gain little by extending maturity; investors gain little by accepting it — watch auction tails for supply pressure.";
+  else if(slope<=80) v="<b>Gently normal curve.</b> Slope of "+bp(slope)+" at a level of "+level.toFixed(2)+"%. Term premium exists but is thin — a supply-heavy borrowing calendar or a liquidity squeeze can flatten this quickly.";
+  else v="<b>Steep curve.</b> Slope of "+bp(slope)+": the long end is demanding real compensation — fiscal supply, inflation risk or both. Long corporate issuance gets expensive exactly when issuers most want tenor.";
+  if(curv>25) v+=" Curvature of "+bp(curv)+" means the 5-year belly is cheap to the wings.";
+  else if(curv<-25) v+=" Curvature of "+bp(curv)+" means the 5-year belly is rich — buyers are crowding the intermediate sector.";
+  setHTML("g-verdict",v);
+});
+
+/* Project 06 — capstone stress */
+bindModel(["s-ebitda","s-debt","s-interest","s-assets","s-coupon","s-years","s-yield","s-haircut","s-eshock","s-rshock","s-widen"],function(num){
+  var eshock=num("s-eshock"), rshock=num("s-rshock"), widen=num("s-widen");
+  setText("s-eshock-o",eshock+"%");
+  setText("s-rshock-o","+"+rshock+" bp");
+  setText("s-widen-o","+"+widen+" bp");
+  var ebitda=Math.max(num("s-ebitda")*(1+eshock/100),0.0001);
+  var debt=num("s-debt"), interest=Math.max(num("s-interest"),0.0001);
+  var lev=debt/ebitda, cov=ebitda/interest;
+  function price(coupon,yieldPct,years){
+    var r=yieldPct/100,p=0;
+    for(var t=1;t<=years;t++){ p+=(coupon+(t===years?100:0))*Math.pow(1+r,-t); }
+    return p;
+  }
+  var years=Math.max(1,Math.round(num("s-years")));
+  var base=price(num("s-coupon"),num("s-yield"),years);
+  var stressedYield=num("s-yield")+(rshock+widen)/100;
+  var sp=price(num("s-coupon"),stressedYield,years);
+  var change=base>0?(sp/base-1)*100:0;
+  var haircut=Math.min(Math.max(num("s-haircut"),0),100)/100;
+  var recovery=debt>0?Math.min(100,num("s-assets")*(1-haircut)/debt*100):100;
+  setText("s-lev",lev.toFixed(2)+"×");
+  setText("s-cov",cov.toFixed(2)+"×");
+  setText("s-price",sp.toFixed(2));
+  setText("s-change",change.toFixed(1)+"%");
+  setText("s-recovery",recovery.toFixed(0)+"%");
+  setText("s-lgd",(100-recovery).toFixed(0)+"%");
+  markBad("s-cov-cell",cov<2); markBad("s-change-cell",change<-10);
+  var v;
+  if(cov<1) v="<b>Interest is no longer covered.</b> Stressed cover of "+cov.toFixed(2)+"× means earnings do not pay the interest bill — the conversation moves from price to restructuring, and recovery ("+recovery.toFixed(0)+"%) becomes the number that matters.";
+  else if(cov<2) v="<b>Credit stress, not yet default.</b> Cover of "+cov.toFixed(2)+"× and leverage of "+lev.toFixed(2)+"× put covenants and refinancing (Project 05) in play, while the bond reprices "+change.toFixed(1)+"% on rates and spread. Recovery of "+recovery.toFixed(0)+"% is the floor under the fall.";
+  else v="<b>The structure absorbs this stress.</b> Cover holds at "+cov.toFixed(2)+"×; the damage is mark-to-market ("+change.toFixed(1)+"%) rather than solvency. Push the EBITDA slider further to find where that stops being true — that point is the real margin of safety.";
+  setHTML("s-verdict",v);
+});
+
 
 renderHome();
 renderResearch();

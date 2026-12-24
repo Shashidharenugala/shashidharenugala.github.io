@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Shashidhar — Fixed Income Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eaf0f7; --ink:#0b1f3a; --ink2:#33465e;
+  --muted:#64748c; --line:#d5deea; --line2:#b9c7da; --accent:#0e7490; --accent-ink:#ffffff;
+  --amber:#b45309; --amber-bg:#fdf3e3; --green:#16704c; --green-bg:#e6f4ec;
+  --navy:#0b1f3a; --navy-ink:#eaf1fb; --navy-muted:#9db4d2;
+  --shadow:0 18px 44px rgba(11,31,58,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#081426; --surface:#0d1e36; --surface2:#122844; --ink:#eaf1fb; --ink2:#c3d2e6;
+    --muted:#8fa5c0; --line:#22395c; --line2:#33517c; --accent:#38b6d3; --accent-ink:#06202b;
+    --amber:#f2b25c; --amber-bg:#2b2110; --green:#5fce9c; --green-bg:#0f2b1f;
+    --navy:#050e1d; --shadow:0 18px 44px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input{min-height:2.5rem}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.serif{font-family:"Newsreader",Georgia,serif}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main button{appearance:none;border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:600;font-size:.92rem;
+  padding:8px 13px;border-radius:999px;cursor:pointer}
+nav.main button:hover{background:var(--surface2);color:var(--ink)}
+nav.main button[aria-current="page"]{background:var(--navy);color:var(--navy-ink)}
+.gh-link{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;text-decoration:none;border:1px solid var(--line2);
+  padding:9px 14px;border-radius:999px;color:var(--ink);white-space:nowrap;display:inline-flex;align-items:center;min-height:2.5rem}
+.gh-link:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:760px){
+  .bar{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px}
+  nav.main{order:3;width:100%;margin-left:0;flex-wrap:wrap;padding-bottom:2px}
+  nav.main button{white-space:nowrap;padding:8px 11px;font-size:.88rem}
+  .gh-link{margin-left:auto}
+}
+
+/* ---------- pages ---------- */
+.page{display:none}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:56px}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding-top:34px}}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.015em;margin:0 0 20px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.12rem;color:var(--ink2);max-width:36em;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{appearance:none;font:inherit;font-weight:700;font-size:.95rem;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;min-height:2.75rem;border:1px solid transparent}
+.btn-primary{background:var(--navy);color:var(--navy-ink)}
+.btn-primary:hover{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 14px;box-shadow:var(--shadow)}
+.fig-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px}
+.fig-head .no{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+.fig-head .t{font-weight:700;font-size:.95rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.fig figcaption b{color:var(--ink2)}
+
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin:48px 0 0}
+.metric{padding:18px 18px 16px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0;padding-left:0}
+.metric .v{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;font-weight:600;line-height:1.1}
+.metric .l{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px;line-height:1.5}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:14px}.metric:nth-child(odd){border-left:0;padding-left:0}}
+
+/* ---------- sections ---------- */
+section.block{padding:56px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--accent);letter-spacing:.12em}
+.sec-head h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(1.7rem,3.4vw,2.3rem);margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0 0 2px auto;color:var(--muted);font-size:.92rem;max-width:30em}
+@media(max-width:700px){.sec-head p{margin-left:0}}
+
+.coverage{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cov{background:var(--surface);padding:22px}
+.cov .no{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--accent);font-weight:600}
+.cov h3{margin:8px 0 6px;font-size:1.05rem}
+.cov p{margin:0;color:var(--muted);font-size:.92rem}
+@media(max-width:900px){.coverage{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.coverage{grid-template-columns:1fr}}
+
+/* ---------- project cards ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{appearance:none;font:inherit;font-weight:600;font-size:.88rem;padding:8px 16px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--surface);color:var(--ink2)}
+.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;
+  font:inherit;color:inherit;cursor:pointer;width:100%;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .no{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+.pill{font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
+.pill.next{background:var(--amber-bg);color:var(--amber)}
+.pill.live{background:var(--green-bg);color:var(--green)}
+.card h3{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.32rem;line-height:1.2;margin:0}
+.card .q{color:var(--muted);font-size:.93rem;margin:0;flex:1}
+.card .q b{color:var(--ink2);font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.card .meta{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted)}
+.card .meta .open{color:var(--accent);font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px;border:1px dashed var(--line2);border-radius:14px}
+
+/* ---------- template / lists ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.panel h3{font-family:"Newsreader",Georgia,serif;font-size:1.4rem;font-weight:600;margin:0 0 8px}
+.panel>p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;color:var(--accent);padding-top:3px}
+ol.steps b{display:block}
+ol.steps span{color:var(--muted);font-size:.92rem}
+ul.check{margin:0;padding:0;list-style:none}
+ul.check li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink2)}
+ul.check li:first-child{border-top:0}
+ul.check li::before{content:"—";color:var(--accent);font-weight:700}
+ul.check b{color:var(--ink)}
+
+/* ---------- table ---------- */
+.tbl-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  text-align:left;padding:14px 18px;border-bottom:2px solid var(--line2);background:var(--surface2)}
+td{padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td:first-child{font-weight:700;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:4px 18px}
+  td::before{content:attr(data-l);display:block;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  td:first-child::before{display:none}
+}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:0;background:var(--navy);color:var(--navy-ink);border-radius:18px;overflow:hidden}
+.calc-in{padding:28px}
+.calc-in h3{font-family:"Newsreader",Georgia,serif;font-size:1.55rem;font-weight:600;margin:0 0 6px}
+.calc-in p{color:var(--navy-muted);font-size:.92rem;margin:0 0 20px}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--navy-muted);margin-bottom:6px}
+.field label output{color:var(--navy-ink);font-weight:600;font-size:.85rem;letter-spacing:0}
+.field input[type=range]{width:100%;accent-color:#38b6d3;height:2.5rem;margin:0}
+.calc-out{background:rgba(255,255,255,.045);padding:28px;display:flex;flex-direction:column;justify-content:center}
+.out-main{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-muted)}
+.out-price{font-family:"Newsreader",Georgia,serif;font-size:3.4rem;font-weight:600;line-height:1.05;margin:4px 0 2px}
+.out-sub{color:var(--navy-muted);font-size:.9rem;margin-bottom:22px}
+.out-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
+.out-cell{background:var(--navy);padding:14px 16px}
+.out-cell .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.12rem}
+.out-cell .l{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-muted);margin-top:3px}
+.calc-note{grid-column:1/-1;padding:14px 28px;border-top:1px solid rgba(255,255,255,.14);color:var(--navy-muted);font-size:.82rem}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.out-price{font-size:2.7rem}}
+
+/* ---------- timeline / roadmap ---------- */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.phases{grid-template-columns:1fr}}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.phase .wk{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.phase h3{margin:8px 0 8px;font-size:1.08rem}
+.phase p{margin:0;color:var(--muted);font-size:.92rem}
+.phase .out{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:.88rem}
+.phase .out b{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:28px}}
+.big-quote{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.6rem,3.2vw,2.15rem);line-height:1.3;font-weight:500;margin:0}
+.big-quote em{color:var(--accent)}
+.facts{border-top:2px solid var(--ink)}
+.fact{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact .k{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px;white-space:nowrap}
+.fact .v{text-align:right;font-weight:600}
+.fact .v span{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+
+/* ---------- contact / footer ---------- */
+.contact-box{background:var(--navy);color:var(--navy-ink);border-radius:18px;padding:38px}
+.contact-box h2{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 12px;line-height:1.15}
+.contact-box p{color:var(--navy-muted);max-width:38em;margin:0 0 24px}
+.contact-box .btn-primary{background:var(--navy-ink);color:var(--navy)}
+.contact-box .btn-primary:hover{background:#38b6d3;color:#06202b}
+.contact-box .btn-ghost{border-color:rgba(255,255,255,.35);color:var(--navy-ink)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+footer p{color:var(--muted);font-size:.84rem;max-width:52em;margin:0}
+footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+/* ---------- detail overlay ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(5,14,29,.62);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(760px,100%);max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:30px 30px 40px;
+  padding-bottom:max(40px,calc(env(safe-area-inset-bottom,0px) + 24px),calc(var(--bottom-padding,0px) + 24px))}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:20px}}
+.sheet .top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}
+.sheet h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:0 0 10px}
+.sheet .question{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.18rem;color:var(--ink2);margin:0 0 22px}
+.close{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:999px;
+  width:2.75rem;height:2.75rem;font-size:1.15rem;cursor:pointer;flex:none}
+.close:hover{border-color:var(--accent);color:var(--accent)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
+.spec div{background:var(--surface);padding:16px 18px}
+.spec .k{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.spec .v{font-weight:600;font-size:.95rem}
+@media(max-width:560px){.spec{grid-template-columns:1fr}.sheet{padding:24px 20px 36px}}
+.sheet h4{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:24px 0 10px}
+.sheet ul{margin:0;padding-left:20px;color:var(--ink2)}
+.sheet li{margin-bottom:7px}
+.sheet .deliverable{background:var(--surface2);border-radius:12px;padding:16px 18px;color:var(--ink2);font-size:.95rem}
+.sheet .deliverable b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" data-nav="home">Shashidhar<span>.</span><small>Fixed Income Research</small></a>
+    <nav class="main" aria-label="Pages">
+      <button type="button" data-nav="home" aria-current="page">Home</button>
+      <button type="button" data-nav="research">Research</button>
+      <button type="button" data-nav="about">About</button>
+      <button type="button" data-nav="methods">Methods &amp; AI</button>
+      <button type="button" data-nav="contact">Contact</button>
+    </nav>
+    <a class="gh-link" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="page active" id="page-home">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Credit &amp; Fixed-Income Research · India</p>
+        <h1>Reading balance sheets the way <em>bondholders</em> do.</h1>
+        <p class="lede">I'm Shashidhar — an ABL portfolio management analyst and underwriter with about five years in asset-based lending, now building an independent research portfolio in corporate credit, NBFC bonds, government securities and relative value. Every project here is built from public data, with the method shown.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" data-nav="research">View the research →</button>
+          <button type="button" class="btn btn-ghost" data-nav="about">About &amp; experience</button>
+        </div>
+      </div>
+      <figure class="fig" style="margin:0">
+        <div class="fig-head"><span class="no">FIG. 1</span><span class="t">The yield curve, as a question</span></div>
+        <svg viewBox="0 0 520 300" role="img" aria-label="Schematic upward-sloping yield curve across tenors from 3 months to 30 years">
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="52" y1="30" x2="492" y2="30"/><line x1="52" y1="90" x2="492" y2="90"/>
+            <line x1="52" y1="150" x2="492" y2="150"/><line x1="52" y1="210" x2="492" y2="210"/>
+          </g>
+          <line x1="52" y1="30" x2="52" y2="248" stroke="var(--line2)" stroke-width="1.5"/>
+          <line x1="52" y1="248" x2="492" y2="248" stroke="var(--line2)" stroke-width="1.5"/>
+          <path d="M70 218 C 150 196, 205 150, 285 118 C 360 88, 430 74, 478 68" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M70 218 C 150 196, 205 150, 285 118 C 360 88, 430 74, 478 68 L478 248 L70 248 Z" fill="var(--accent)" opacity="0.08"/>
+          <g fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5">
+            <circle cx="70" cy="218" r="5"/><circle cx="168" cy="182" r="5"/><circle cx="252" cy="132" r="5"/>
+            <circle cx="352" cy="96" r="5"/><circle cx="478" cy="68" r="5"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--muted)" text-anchor="middle">
+            <text x="70" y="272">3M</text><text x="168" y="272">1Y</text><text x="252" y="272">2Y</text>
+            <text x="352" y="272">5Y</text><text x="478" y="272">30Y</text>
+          </g>
+          <text x="300" y="52" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--muted)">level · slope · curvature</text>
+          <text x="86" y="200" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--amber)">policy end</text>
+          <text x="392" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="var(--amber)">term premium</text>
+        </svg>
+        <figcaption><b>Schematic, not market data.</b> What the curve's shape says about policy expectations and term premium is the subject of Project 04 — built from RBI and CCIL public data.</figcaption>
+      </figure>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="v">~5 years</div><div class="l">ABL underwriting &amp;<br>portfolio management</div></div>
+      <div class="metric"><div class="v">6 projects</div><div class="l">Flagship research,<br>beginner → advanced</div></div>
+      <div class="metric"><div class="v">CFA L1</div><div class="l">Sat November 2026<br>B.Com · PGDM/MBA Finance</div></div>
+      <div class="metric"><div class="v">Public data</div><div class="l">RBI · SEBI · NSE · BSE<br>CCIL · annual reports</div></div>
+    </div>
+  </div>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>Coverage</h2><p>Six areas, sequenced so each one builds on the last — starting closest to my ABL work.</p></div>
+    <div class="coverage">
+      <div class="cov"><span class="no">01</span><h3>Corporate bonds</h3><p>Issuer creditworthiness, capital structure, repayment capacity and refinancing risk.</p></div>
+      <div class="cov"><span class="no">02</span><h3>NBFC &amp; FI bonds</h3><p>Funding mix, ALM, asset quality and leverage in Indian non-bank lenders.</p></div>
+      <div class="cov"><span class="no">03</span><h3>Government securities</h3><p>The G-Sec yield curve, auctions, and what moves the long end.</p></div>
+      <div class="cov"><span class="no">04</span><h3>Leveraged finance</h3><p>High-yield structures, covenants, security packages and recovery.</p></div>
+      <div class="cov"><span class="no">05</span><h3>Private credit</h3><p>Direct lending structures and how they price against public markets.</p></div>
+      <div class="cov"><span class="no">06</span><h3>Strategy &amp; relative value</h3><p>Spreads across issuers, sectors and tenors — where compensation looks thin or generous.</p></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>Selected work</h2><p>The six flagship projects. Open any card for the question, method, data and deliverable.</p></div>
+    <div class="grid" id="home-grid"></div>
+    <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="research">All research, with filters →</button></p>
+  </div></section>
+
+  <section class="block" style="padding-bottom:8px"><div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>Toolkit, live</h2><p>Not a screenshot — drag the sliders. Bond maths is the foundation everything else stands on.</p></div>
+    <div id="calc-slot-home"></div>
+  </div></section>
+</div>
+
+<!-- ================= RESEARCH ================= -->
+<div class="page" id="page-research">
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Research</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Projects, in the order<br>they will be <em>published</em>.</h1>
+    <p class="lede">Each project answers one credit question from public data and ends in a tangible output — a report, a model, or both. Status is stated honestly on every card; nothing here is presented as finished before it is.</p>
+  </div>
+
+  <section class="block" style="padding-top:24px"><div class="wrap">
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+    <div class="grid" id="research-grid"></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">—</span><h2>How each note is structured</h2><p>The same template for every publication, so readers can compare issuers like for like.</p></div>
+    <div class="split">
+      <div class="panel">
+        <h3>The research note</h3>
+        <p>Written for a reader who owns, or is considering, the debt — not the equity story.</p>
+        <ol class="steps">
+          <li><div><b>The question</b><span>One sentence: what would change a bondholder's mind?</span></div></li>
+          <li><div><b>Issuer &amp; capital structure</b><span>Debt stack, security, guarantees, where this instrument sits.</span></div></li>
+          <li><div><b>Credit ratios</b><span>Leverage, coverage and cash-flow conversion over five years.</span></div></li>
+          <li><div><b>Maturity &amp; covenants</b><span>Refinancing wall, headroom, and what triggers trouble first.</span></div></li>
+          <li><div><b>Valuation &amp; relative value</b><span>Yield and spread against peers and the G-Sec curve.</span></div></li>
+          <li><div><b>Risks, sources &amp; date</b><span>What would prove the view wrong; every figure traceable to a public source.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Publishing principles</h3>
+        <p>How this portfolio stays credible — and within the rules — while I work at a bank.</p>
+        <ul class="check">
+          <li><div><b>Public data only.</b> Annual reports, exchange filings, RBI / SEBI / CCIL publications. No employer or client information, ever.</div></li>
+          <li><div><b>Educational, not advisory.</b> No buy / sell / hold calls, price targets or personalised recommendations.</div></li>
+          <li><div><b>Method shown.</b> Models and assumptions published alongside conclusions, so anyone can re-run the numbers.</div></li>
+          <li><div><b>AI checked, not trusted.</b> Every AI-extracted figure verified against the source document before it appears.</div></li>
+          <li><div><b>Dated and corrected.</b> Each note carries its data date; errors are corrected visibly, not quietly edited.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="page-about">
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">About</p>
+    <div class="about-grid">
+      <div>
+        <p class="big-quote">Five years of asking <em>“will this borrower repay?”</em> — now asking it in public, about bonds.</p>
+        <p style="color:var(--ink2);margin-top:22px">My day job is asset-based lending: underwriting borrowers against collateral, setting risk ratings, monitoring covenants and borrowing bases, and writing the credit memoranda and annual reviews behind lending decisions. That is credit research with a different label — the same financial statements, the same downside questions, the same obsession with what happens when cash flow disappoints.</p>
+        <p style="color:var(--ink2)">This portfolio is how I extend that craft to the bond market: NBFC and corporate credit first, then valuation, relative value and the government curve — one published project at a time, alongside the job.</p>
+        <div class="hero-cta" style="margin-top:24px">
+          <button type="button" class="btn btn-primary" data-nav="research">See the projects →</button>
+          <a class="btn btn-ghost" href="https://github.com/shashidharenugala/Borrowing-Base-Analyzer" target="_blank" rel="noopener">Borrowing-Base Analyzer ↗</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="k">Current role</span><span class="v">ABL Portfolio Management Analyst &amp; Underwriter<span>US bank · ~5 years in ABL</span></span></div>
+        <div class="fact"><span class="k">Day-to-day</span><span class="v">Credit assessment &amp; risk ratings<span>Covenants · collateral · trend monitoring · CAMs</span></span></div>
+        <div class="fact"><span class="k">Education</span><span class="v">B.Com · PGDM / MBA in Finance<span>CFA Level I — sat November 2026</span></span></div>
+        <div class="fact"><span class="k">Focus</span><span class="v">India fixed income<span>Corporate · NBFC · G-Sec · leveraged · private credit</span></span></div>
+        <div class="fact"><span class="k">Tools</span><span class="v">Excel · Python · AI-assisted research<span>Power Query · GitHub</span></span></div>
+        <div class="fact"><span class="k">Direction</span><span class="v">Credit &amp; fixed-income research<span>Building towards institutional research roles</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>From ABL to bond research</h2><p>What transfers directly, and what each project adds.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>ABL craft</th><th>Where it lands in fixed income</th><th>Project that proves it</th></tr></thead>
+      <tbody>
+        <tr><td>Borrowing-base &amp; collateral analysis</td><td>Security packages, recovery and downside protection</td><td data-l="Project">05 · Covenants &amp; refinancing</td></tr>
+        <tr><td>Covenant &amp; compliance monitoring</td><td>Covenant headroom and early-warning triggers in bond docs</td><td data-l="Project">05 · Covenants &amp; refinancing</td></tr>
+        <tr><td>Risk ratings &amp; credit memoranda</td><td>Standalone issuer assessment, rating-agency methodology</td><td data-l="Project">01 · NBFC credit report</td></tr>
+        <tr><td>Trend cards &amp; portfolio monitoring</td><td>Ratio trajectories and credit-deterioration signals</td><td data-l="Project">02 · Issuer comparison</td></tr>
+        <tr><td>Grid pricing on facilities</td><td>Spread thinking — compensation per unit of risk</td><td data-l="Project">03 · Relative value</td></tr>
+        <tr><td>Annual reviews</td><td>Scenario analysis and refinancing-risk assessment</td><td data-l="Project">06 · Capstone</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>The 26-week build</h2><p>Twelve to fifteen hours a week, alongside a full-time job. Each phase ends in something publishable.</p></div>
+    <div class="phases">
+      <div class="phase"><span class="wk">Weeks 1–4 · Foundation</span><h3>Market structure &amp; bond maths</h3><p>Yield, duration, convexity, spreads, rating methodologies, corporate debt structures.</p><div class="out"><b>Output</b>Bond-maths workbook + Project 01 issuer selected</div></div>
+      <div class="phase"><span class="wk">Weeks 5–9 · Credit research</span><h3>Reading for debt investors</h3><p>Leverage and coverage, cash-flow debt service, capital structure, maturity and recovery analysis.</p><div class="out"><b>Output</b>Project 01 — NBFC credit report</div></div>
+      <div class="phase"><span class="wk">Weeks 10–14 · Valuation</span><h3>Pricing the risk</h3><p>Bond pricing, yield-curve and spread analysis, relative valuation across issuers.</p><div class="out"><b>Output</b>Projects 02–03 — comparison &amp; relative value</div></div>
+      <div class="phase"><span class="wk">Weeks 15–18 · Tools</span><h3>AI &amp; analytical workflow</h3><p>AI-assisted document analysis, Excel and Power Query modelling, Python where it earns its place, visualisation.</p><div class="out"><b>Output</b>Project 04 — G-Sec yield-curve analysis</div></div>
+      <div class="phase"><span class="wk">Weeks 19–23 · Portfolio</span><h3>Publish the hard ones</h3><p>Covenant and refinancing analysis, then the scenario capstone combining valuation and default risk.</p><div class="out"><b>Output</b>Projects 05–06 — covenants &amp; capstone</div></div>
+      <div class="phase"><span class="wk">Weeks 24–26 · Positioning</span><h3>Be findable</h3><p>LinkedIn and YouTube research presentations, networking, résumé aligned to the published work.</p><div class="out"><b>Output</b>Six projects live, presented and linked</div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ================= METHODS ================= -->
+<div class="page" id="page-methods">
+  <div class="wrap" style="padding-top:48px">
+    <p class="kicker">Methods &amp; AI</p>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">AI does the extraction.<br><em>Judgement</em> stays mine.</h1>
+    <p class="lede">AI is not a separate subject in this portfolio — it is inside every project, doing the reading, extraction and first-pass structuring, while the credit view, the assumptions and the final numbers remain human and verifiable.</p>
+  </div>
+
+  <section class="block" style="padding-top:24px"><div class="wrap">
+    <div class="split">
+      <div class="panel">
+        <h3>The workflow, per project</h3>
+        <p>Same pipeline whether the issuer is an NBFC or a corporate.</p>
+        <ol class="steps">
+          <li><div><b>Collect</b><span>Annual reports, offer documents, exchange filings, rating rationales, RBI / CCIL data.</span></div></li>
+          <li><div><b>Extract with AI</b><span>Debt schedules, covenant terms and segment data pulled from PDFs into structured tables.</span></div></li>
+          <li><div><b>Verify by hand</b><span>Every extracted figure checked back to its page in the source. No exceptions.</span></div></li>
+          <li><div><b>Model</b><span>Excel for ratios and scenarios; Python and Power Query for cleaning and repeatable data pulls.</span></div></li>
+          <li><div><b>Challenge</b><span>AI asked to argue the bear case; disagreements resolved from the documents, not the model.</span></div></li>
+          <li><div><b>Publish</b><span>Report, model and sources together — reproducible by any reader.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Guardrails</h3>
+        <p>The rules that keep AI-assisted research honest.</p>
+        <ul class="check">
+          <li><div><b>No confidential inputs.</b> Employer and client information never enters an external AI tool.</div></li>
+          <li><div><b>No invented numbers.</b> If a figure isn't in a public source, it doesn't appear — gaps are labelled as gaps.</div></li>
+          <li><div><b>Citations or it didn't happen.</b> Claims trace to a document, page and date.</div></li>
+          <li><div><b>Calculations in the open.</b> Formulas live in the published model, not inside a chat.</div></li>
+          <li><div><b>Views are labelled.</b> Fact, estimate and opinion are kept visibly separate in every note.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>Data sources</h2><p>Indian public data first. Where pricing data is restricted, the note says so rather than estimating around it.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
+      <tbody>
+        <tr><td>RBI</td><td>Policy rates, G-Sec auctions, banking &amp; NBFC statistics, financial stability reports</td><td data-l="Used in">01 · 04 · 06</td></tr>
+        <tr><td>CCIL</td><td>G-Sec and corporate bond market data, yield information</td><td data-l="Used in">03 · 04</td></tr>
+        <tr><td>NSE / BSE</td><td>Exchange filings, debt listing disclosures, corporate announcements</td><td data-l="Used in">01 · 02 · 05</td></tr>
+        <tr><td>SEBI</td><td>Issue regulations, disclosure requirements, research-analyst framework</td><td data-l="Used in">All — publishing rules</td></tr>
+        <tr><td>Annual reports &amp; offer documents</td><td>Financials, debt maturity schedules, covenant terms, security details</td><td data-l="Used in">01 · 02 · 05 · 06</td></tr>
+        <tr><td>Rating agency publications</td><td>Methodologies, rationales, default and transition studies</td><td data-l="Used in">01 · 02 · 06</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>Bond maths, live</h2><p>Annual-pay bond, face value 100. Price, duration and convexity update as you move the inputs.</p></div>
+    <div id="calc-slot-methods"></div>
+  </div></section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact">
+  <div class="wrap" style="padding-top:48px">
+    <div class="contact-box">
+      <p class="kicker" style="color:#38b6d3">Contact</p>
+      <h2>Talk credit with me.</h2>
+      <p>I'm building towards credit and fixed-income research roles, and I publish the work as I go. If you work in credit research, treasury, rating agencies or fixed-income investing — or you simply disagree with a conclusion in a note — I'd value the conversation. Code, models and project repositories live on GitHub.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub profile ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/shashidharenugala/Borrowing-Base-Analyzer" target="_blank" rel="noopener">Borrowing-Base Analyzer ↗</a>
+        <button type="button" class="btn btn-ghost" data-nav="research">Read the research</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="block"><div class="wrap">
+    <div class="split">
+      <div class="panel">
+        <h3>What I'm looking for</h3>
+        <p>Roles and conversations where this portfolio is the evidence.</p>
+        <ul class="check">
+          <li><div><b>Credit / fixed-income research</b> — corporate, NBFC and FI coverage.</div></li>
+          <li><div><b>Credit strategy &amp; relative value</b> — spread and curve work.</div></li>
+          <li><div><b>Leveraged finance &amp; private credit</b> — structure, covenants, recovery.</div></li>
+          <li><div><b>Feedback on the notes</b> — especially where the analysis is wrong.</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Before you cite a note</h3>
+        <p>The standing disclosures for everything published here.</p>
+        <ul class="check">
+          <li><div><b>Educational portfolio.</b> Not investment advice, not a research recommendation, not an offer to buy or sell any security.</div></li>
+          <li><div><b>Personal views.</b> Nothing here represents my employer, and no employer or client information is used.</div></li>
+          <li><div><b>Public sources, dated.</b> Figures come from the sources cited in each note and age quickly — check the date.</div></li>
+          <li><div><b>Do your own work.</b> Verify before acting; bond prices and credit conditions move.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio built from public data. It is not investment advice or a recommendation to buy, sell or hold any security, and it does not represent the views of my employer. No confidential employer or client information is used anywhere on this site.</p>
+    <span class="sig">Shashidhar · Fixed Income Research · India</span>
+  </div>
+</footer>
+
+<!-- project detail -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="top"><span class="mono" id="sheet-no" style="font-size:.75rem;font-weight:600;letter-spacing:.12em;color:var(--accent)"></span>
+      <button type="button" class="close" id="sheet-close" aria-label="Close project details">✕</button></div>
+    <h2 id="sheet-title"></h2>
+    <p class="question" id="sheet-question"></p>
+    <div class="spec" id="sheet-spec"></div>
+    <h4>Method</h4><ul id="sheet-method"></ul>
+    <h4>Public data</h4><ul id="sheet-data"></ul>
+    <h4>Deliverable</h4><div class="deliverable" id="sheet-deliverable"></div>
+    <h4>What it demonstrates</h4><p id="sheet-value" style="color:var(--ink2);margin:0"></p>
+    <div id="sheet-link" style="margin-top:24px"></div>
+  </div>
+</div>
+
+<script>
+var PROJECTS = [
+  { id:"p1", no:"PROJECT 01", cat:"NBFC", catLabel:"NBFC credit", status:"Planned", statusClass:"",
+    title:"An NBFC, read like a bondholder",
+    question:"Can this lender fund itself through a stress — and what do its bondholders actually stand behind?",
+    difficulty:"Beginner → intermediate", effort:"~20 hours", tools:["Excel","AI document extraction","Rating methodology"],
+    method:["Map the funding mix: bank lines, NCDs, CP, securitisation — and how it has shifted over five years",
+            "Build the ALM picture from maturity buckets in the annual report; find the cumulative mismatch",
+            "Track asset quality, provisioning coverage, leverage and capital adequacy against rating-agency thresholds",
+            "Write the standalone credit view, then reconcile it with the published rating rationale"],
+    data:["Company annual reports and investor presentations","NSE / BSE debt-listing disclosures","Rating agency rationale and NBFC methodology","RBI NBFC sector statistics"],
+    deliverable:"<b>A standalone credit report (PDF)</b> with a five-year ratio model — the fixed-income equivalent of an equity initiation note, minus the recommendation.",
+    value:"That I can form an independent, evidence-based view of a financial issuer — the core skill of FI credit research, built directly on ABL underwriting craft." },
+
+  { id:"p2", no:"PROJECT 02", cat:"Corporate", catLabel:"Corporate credit", status:"Planned", statusClass:"",
+    title:"Two issuers, one sector, different credits",
+    question:"Same industry, similar ratings — which balance sheet actually carries its debt more safely?",
+    difficulty:"Intermediate", effort:"~22 hours", tools:["Excel","Power Query","Peer benchmarking"],
+    method:["Normalise five years of financials for two comparable corporate issuers",
+            "Compare leverage, interest coverage, cash-flow conversion and capex intensity",
+            "Unpack each capital structure: secured vs unsecured, subsidiary debt, guarantees",
+            "Explain where the rating agrees with the numbers — and where it doesn't"],
+    data:["Annual reports of both issuers","Exchange filings and debt disclosures","Rating rationales for both names","Sector data from RBI / industry publications"],
+    deliverable:"<b>A comparative credit assessment</b> with a reusable peer-benchmarking model that later projects plug new issuers into.",
+    value:"Comparative judgement — the daily work of a credit analyst covering a sector, not just a single name." },
+
+  { id:"p3", no:"PROJECT 03", cat:"Valuation", catLabel:"Relative value", status:"Planned", statusClass:"",
+    title:"What the spread is really paying for",
+    question:"Across issuers and tenors, where does spread compensation look generous — and where is it thin for the risk?",
+    difficulty:"Intermediate → advanced", effort:"~24 hours", tools:["Excel","Python","Spread analysis"],
+    method:["Assemble a peer set of corporate bonds by rating band and tenor",
+            "Compute yield and spread over the matching G-Sec point for each instrument",
+            "Plot spread against leverage and coverage to find outliers in both directions",
+            "Interrogate each outlier: liquidity, structure, or genuine mispricing?"],
+    data:["CCIL corporate bond market data (noting access limits where they apply)","NSE / BSE debt segment disclosures","RBI G-Sec yields for the benchmark curve","Issuer financials from Projects 01–02"],
+    deliverable:"<b>A relative-value note with spread charts</b> and the dataset behind them, with data limitations stated plainly.",
+    value:"The bridge from credit opinion to market pricing — thinking like a desk, not just an underwriter." },
+
+  { id:"p4", no:"PROJECT 04", cat:"G-Sec", catLabel:"Government bonds", status:"Planned", statusClass:"",
+    title:"The G-Sec curve, explained by its moves",
+    question:"What have level, slope and curvature actually done — and which forces (policy, supply, liquidity) drove each move?",
+    difficulty:"Intermediate", effort:"~18 hours", tools:["Python","RBI / CCIL data","Visualisation"],
+    method:["Build a clean historical yield dataset across benchmark tenors from public sources",
+            "Decompose curve moves into level, slope and curvature over chosen episodes",
+            "Line the moves up against RBI policy decisions, auction supply and liquidity conditions",
+            "Present it as labelled figures a reader can audit, not screenshots"],
+    data:["RBI publications and auction results","CCIL G-Sec market data","Ministry of Finance borrowing calendar","RBI monetary policy statements"],
+    deliverable:"<b>A yield-curve analysis with reproducible charts</b> and the cleaned dataset published alongside.",
+    value:"Sovereign curve fluency — the benchmark every corporate spread in Projects 03 and 06 is measured against." },
+
+  { id:"p5", no:"PROJECT 05", cat:"Covenants", catLabel:"Covenants & refinancing", status:"Next to publish", statusClass:"next",
+    title:"Covenants & the refinancing wall",
+    question:"When does the debt actually come due, what do the covenants force — and how much headroom is left before they bite?",
+    difficulty:"Advanced", effort:"~26 hours", tools:["Excel","AI covenant extraction","Maturity ladder"],
+    method:["Extract every covenant, trigger and security term from the offer documents — AI-assisted, hand-verified",
+            "Build the full debt maturity ladder and mark the refinancing concentration by year",
+            "Stress leverage and coverage to find the covenant that binds first, and when",
+            "Assess refinancing capacity: cash, undrawn lines, market access, asset cover"],
+    data:["Bond offer documents and trust deeds (public filings)","Annual report debt schedules and contingent liabilities","Exchange disclosures on covenant compliance","Rating rationale commentary on liquidity"],
+    deliverable:"<b>A covenant &amp; refinancing-risk report</b> with a maturity-ladder model and headroom sensitivities. Repository: covenant-refinancing-risk.",
+    value:"My ABL home ground — covenants, collateral and compliance — applied to public bond documentation, where most analysts skim and bondholders get surprised." },
+
+  { id:"p6", no:"PROJECT 06", cat:"Capstone", catLabel:"Capstone", status:"Planned", statusClass:"",
+    title:"Capstone: value under stress",
+    question:"If earnings fall and rates rise together, what is this bond worth — and what breaks first?",
+    difficulty:"Advanced", effort:"~32 hours", tools:["Scenario modelling","Bond valuation","AI bear-case challenge"],
+    method:["Combine the issuer work from earlier projects into one integrated credit model",
+            "Run joint scenarios: earnings shock, rate shock, refinancing at wider spreads",
+            "Reprice the bond under each scenario; estimate loss-given-default from asset cover",
+            "Use AI to argue the bear case, then settle every disagreement from source documents"],
+    data:["All prior project datasets","Rating agency default and recovery studies","RBI financial stability scenarios","Public bond pricing where available, limits stated"],
+    deliverable:"<b>An institutional-style capstone report</b> — scenario analysis, valuation and default risk in one document, with the full model.",
+    value:"The complete analyst loop: credit view, valuation, downside quantification and clear communication, in a single piece of work." },
+
+  { id:"p0", no:"EXISTING WORK", cat:"Tools", catLabel:"Analytical tools", status:"Live on GitHub", statusClass:"live",
+    title:"Borrowing-Base Analyzer",
+    question:"Can collateral and borrowing-base checks be automated so eligibility and advance-rate logic is consistent every time?",
+    difficulty:"Built & public", effort:"Python · GitHub", tools:["Python","Collateral analysis","Automation"],
+    method:["Encode borrowing-base eligibility and advance-rate logic as repeatable code instead of one-off spreadsheets",
+            "Version every change on GitHub so the method's evolution is auditable",
+            "Keep it generic and public-data only — no employer or client information"],
+    data:["Synthetic / illustrative inputs only","No confidential borrower data"],
+    deliverable:"<b>A public Python repository</b> — proof of the automation mindset I bring from ABL into research tooling.",
+    value:"That my analysis is reproducible and tool-built, not just written — recruiters can read the code, not just the claim.",
+    link:"https://github.com/shashidharenugala/Borrowing-Base-Analyzer", linkLabel:"Open the repository ↗" }
+];
+
+var CATS = ["All","NBFC","Corporate","Valuation","G-Sec","Covenants","Capstone","Tools"];
+var activeCat = "All";
+
+function cardHTML(p){
+  var tags = p.tools.map(function(t){return '<span class="tag">'+t+'</span>';}).join("");
+  return '<button type="button" class="card" data-project="'+p.id+'" aria-haspopup="dialog">'
+    + '<span class="top"><span class="no">'+p.no+'</span><span class="pill '+p.statusClass+'">'+p.status+'</span></span>'
+    + '<h3>'+p.title+'</h3>'
+    + '<p class="q"><b>Question —</b> '+p.question+'</p>'
+    + '<span class="tags">'+tags+'</span>'
+    + '<span class="meta"><span>'+p.difficulty+' · '+p.effort+'</span><span class="open">Open →</span></span>'
+    + '</button>';
+}
+function renderHome(){
+  document.getElementById("home-grid").innerHTML =
+    PROJECTS.filter(function(p){return p.id!=="p0";}).map(cardHTML).join("");
+}
+function renderResearch(){
+  var list = PROJECTS.filter(function(p){return activeCat==="All" || p.cat===activeCat;});
+  document.getElementById("research-grid").innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : '<div class="empty">No projects in this category yet.</div>';
+  document.getElementById("filters").innerHTML = CATS.map(function(c){
+    return '<button type="button" data-cat="'+c+'" aria-pressed="'+(c===activeCat)+'">'+c+'</button>';
+  }).join("");
+}
+
+/* ---------- detail sheet ---------- */
+var overlay = document.getElementById("overlay");
+var lastFocus = null;
+function openProject(id){
+  var p = null;
+  PROJECTS.forEach(function(x){ if(x.id===id) p=x; });
+  if(!p) return;
+  lastFocus = document.activeElement;
+  document.getElementById("sheet-no").textContent = p.no + " · " + p.catLabel.toUpperCase();
+  document.getElementById("sheet-title").textContent = p.title;
+  document.getElementById("sheet-question").textContent = "“" + p.question + "”";
+  document.getElementById("sheet-spec").innerHTML =
+      '<div><div class="k">Status</div><div class="v">'+p.status+'</div></div>'
+    + '<div><div class="k">Difficulty</div><div class="v">'+p.difficulty+'</div></div>'
+    + '<div><div class="k">Planned effort</div><div class="v">'+p.effort+'</div></div>'
+    + '<div><div class="k">Tools</div><div class="v">'+p.tools.join(" · ")+'</div></div>';
+  document.getElementById("sheet-method").innerHTML = p.method.map(function(m){return "<li>"+m+"</li>";}).join("");
+  document.getElementById("sheet-data").innerHTML = p.data.map(function(d){return "<li>"+d+"</li>";}).join("");
+  document.getElementById("sheet-deliverable").innerHTML = p.deliverable;
+  document.getElementById("sheet-value").textContent = p.value;
+  document.getElementById("sheet-link").innerHTML = p.link
+    ? '<a class="btn btn-primary" href="'+p.link+'" target="_blank" rel="noopener">'+p.linkLabel+'</a>' : "";
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("sheet-close").focus();
+}
+function closeProject(){
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+document.getElementById("sheet-close").addEventListener("click", closeProject);
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeProject(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && overlay.classList.contains("open")) closeProject(); });
+
+/* ---------- navigation ---------- */
+function showPage(name){
+  document.querySelectorAll(".page").forEach(function(pg){ pg.classList.remove("active"); });
+  var el = document.getElementById("page-"+name);
+  if(el) el.classList.add("active");
+  document.querySelectorAll("nav.main button").forEach(function(b){
+    if(b.getAttribute("data-nav")===name) b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+  if(history.replaceState) history.replaceState(null,"","#"+name);
+}
+document.addEventListener("click", function(e){
+  var nav = e.target.closest("[data-nav]");
+  if(nav){ e.preventDefault(); showPage(nav.getAttribute("data-nav")); return; }
+  var card = e.target.closest("[data-project]");
+  if(card){ openProject(card.getAttribute("data-project")); return; }
+  var f = e.target.closest("[data-cat]");
+  if(f){ activeCat = f.getAttribute("data-cat"); renderResearch(); }
+});
+
+/* ---------- bond calculator (shared markup, two slots) ---------- */
+function calcHTML(prefix){
+  return '<div class="calc">'
+    + '<div class="calc-in"><h3>Price a bond</h3>'
+    + '<p>Annual-pay bond, face value 100. Move coupon, yield and maturity — price, duration and convexity follow the maths, not an opinion.</p>'
+    + '<div class="field"><label for="'+prefix+'-coupon">Coupon rate <output id="'+prefix+'-coupon-o"></output></label>'
+    + '<input type="range" id="'+prefix+'-coupon" min="0" max="14" step="0.25" value="7.5"></div>'
+    + '<div class="field"><label for="'+prefix+'-yield">Yield to maturity <output id="'+prefix+'-yield-o"></output></label>'
+    + '<input type="range" id="'+prefix+'-yield" min="1" max="16" step="0.1" value="8.2"></div>'
+    + '<div class="field"><label for="'+prefix+'-years">Maturity <output id="'+prefix+'-years-o"></output></label>'
+    + '<input type="range" id="'+prefix+'-years" min="1" max="30" step="1" value="10"></div>'
+    + '</div>'
+    + '<div class="calc-out"><div class="out-main">Clean price · per 100 face</div>'
+    + '<div class="out-price" id="'+prefix+'-price">—</div>'
+    + '<div class="out-sub" id="'+prefix+'-verdict">—</div>'
+    + '<div class="out-grid">'
+    + '<div class="out-cell"><div class="v" id="'+prefix+'-mac">—</div><div class="l">Macaulay duration (yrs)</div></div>'
+    + '<div class="out-cell"><div class="v" id="'+prefix+'-mod">—</div><div class="l">Modified duration</div></div>'
+    + '<div class="out-cell"><div class="v" id="'+prefix+'-dv01">—</div><div class="l">DV01 · per 100 face</div></div>'
+    + '<div class="out-cell"><div class="v" id="'+prefix+'-conv">—</div><div class="l">Convexity</div></div>'
+    + '</div></div>'
+    + '<div class="calc-note">Educational illustration of standard bond maths. Real instruments differ — day-count, payment frequency, accrued interest, embedded options and liquidity all move the traded price.</div>'
+    + '</div>';
+}
+function wireCalc(prefix){
+  var c=document.getElementById(prefix+"-coupon"), y=document.getElementById(prefix+"-yield"), n=document.getElementById(prefix+"-years");
+  function update(){
+    var coupon=parseFloat(c.value), ytm=parseFloat(y.value), years=parseInt(n.value,10);
+    document.getElementById(prefix+"-coupon-o").textContent=coupon.toFixed(2)+"%";
+    document.getElementById(prefix+"-yield-o").textContent=ytm.toFixed(1)+"%";
+    document.getElementById(prefix+"-years-o").textContent=years+(years===1?" year":" years");
+    var r=ytm/100, price=0, weighted=0, conv=0;
+    for(var t=1;t<=years;t++){
+      var cf=coupon+(t===years?100:0), df=Math.pow(1+r,-t);
+      price+=cf*df; weighted+=t*cf*df; conv+=t*(t+1)*cf*Math.pow(1+r,-(t+2));
+    }
+    var mac=weighted/price, mod=mac/(1+r);
+    document.getElementById(prefix+"-price").textContent=price.toFixed(2);
+    document.getElementById(prefix+"-verdict").textContent =
+      Math.abs(price-100)<0.05 ? "Trading at par — coupon equals yield."
+      : price>100 ? "Trading at a premium — coupon above yield."
+      : "Trading at a discount — yield above coupon.";
+    document.getElementById(prefix+"-mac").textContent=mac.toFixed(2);
+    document.getElementById(prefix+"-mod").textContent=mod.toFixed(2);
+    document.getElementById(prefix+"-dv01").textContent=(mod*price*0.0001).toFixed(4);
+    document.getElementById(prefix+"-conv").textContent=(conv/price).toFixed(1);
+  }
+  [c,y,n].forEach(function(el){ el.addEventListener("input",update); });
+  update();
+}
+document.getElementById("calc-slot-home").innerHTML = calcHTML("home");
+document.getElementById("calc-slot-methods").innerHTML = calcHTML("meth");
+wireCalc("home"); wireCalc("meth");
+
+renderHome();
+renderResearch();
+var start = (location.hash||"").replace("#","");
+if(["home","research","about","methods","contact"].indexOf(start)>-1) showPage(start);
+</script>
+</body>
+</html>

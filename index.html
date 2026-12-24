@@ -144,6 +144,10 @@ a.card{text-decoration:none}
 .writing-list b{display:block}
 .writing-list span{color:var(--muted);font-size:.9rem}
 .writing-list time{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--muted);white-space:nowrap;padding-top:3px}
+.source-note{background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;margin:28px 0 0;max-width:62em}
+.source-note h2{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:600;margin:0 0 8px}
+.source-note p{color:var(--ink2);margin:0 0 10px;font-size:.96rem}
+.source-note p:last-child{margin-bottom:0}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:36px;border:1px dashed var(--line2);border-radius:14px}
 
 /* ---------- template / lists ---------- */
@@ -320,7 +324,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       <div>
         <p class="kicker">Credit &amp; Fixed-Income Research · India</p>
         <h1>Reading balance sheets the way <em>bondholders</em> do.</h1>
-        <p class="lede">I'm Shashidhar Reddy Enugala — I work in asset-based lending (ABL) underwriting and portfolio management in Hyderabad, with about five years in the field. I've been writing about money, credit and markets since 2020; now I'm building that into an independent research portfolio in corporate credit, NBFC bonds, government securities and relative value, from public data, with the method shown.</p>
+        <p class="lede">I'm Shashidhar Reddy Enugala — I work in asset-based lending (ABL) underwriting and portfolio management in Hyderabad, with about five years in the field. I've been writing about money, credit and markets since 2020; now I'm building that into an independent research portfolio in corporate credit, NBFC bonds, government securities and relative value, with the method shown and every worked example clearly hypothetical.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-primary" data-nav="writing">Read my writing →</button>
           <button type="button" class="btn btn-ghost" data-nav="research">Research projects</button>
@@ -419,7 +423,12 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   <div class="wrap" style="padding-top:48px">
     <p class="kicker">Research</p>
     <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Six projects,<br>all <em>published</em>.</h1>
-    <p class="lede">Each project answers one credit question and ends in a working model on this page. The worked examples use clearly-labelled hypothetical issuers and illustrative yields — so every number can be checked and changed, and no real company's figures are invented. The same templates run on named issuers from public filings.</p>
+    <p class="lede">Each project answers one credit question and ends in a working model on this page. The worked examples use clearly-labelled hypothetical issuers and illustrative yields — so every number can be checked and changed, and no real company's figures are presented as if they were its own. The same templates could later be run on named issuers from public filings.</p>
+    <aside class="source-note" aria-label="How the figures on this page are sourced">
+      <h2>How to read the numbers here</h2>
+      <p>All six projects are teaching examples built around made-up issuers. The yields, spreads and ratios shown as starting points are illustrative values I set myself, and each result is worked out live in your browser from the inputs on screen — change an input and the answer changes with it. No figure, table or passage here has been copied from another website, and none of these numbers describes an actual company or a bond that trades.</p>
+      <p>The only material on this site that leads outside it sits on the Writing page: links to my own blog and LinkedIn articles, and reading notes on books by Monika Halan and Benjamin Graham, credited to their authors. The table of RBI, CCIL, NSE/BSE and SEBI source categories in Methods &amp; AI is a list I would draw on for a future version built around a named issuer; it is not where the illustrative figures on this page came from.</p>
+    </aside>
   </div>
 
   <section class="block" style="padding-top:24px"><div class="wrap">
@@ -570,7 +579,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
           <li><div><b>Bond Y — 210 bp · 5.4× leverage · 2.1× cover</b><span>Widest spread, weakest ratios: compensation, or a warning the market already sees?</span></div><time>Credit first</time></li>
           <li><div><b>Bond Z — 120 bp · 4.8× leverage · 2.4× cover</b><span>Peer-like spread on above-peer leverage: the classic thin-compensation candidate.</span></div><time>Thin?</time></li>
         </ul>
-        <p style="margin:14px 0 0;color:var(--muted);font-size:.88rem">All four are invented to teach the interrogation. A live version plots real instruments from CCIL / exchange data, with access limits stated where they apply.</p>
+        <p style="margin:14px 0 0;color:var(--muted);font-size:.88rem">All four are invented to teach the interrogation, and no traded bond is plotted here. If I later rebuild this around named bonds, that version would need dated pricing from a primary market source, with any limits on access stated alongside it.</p>
       </div>
       <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
         <li><div><b>Method:</b> peer set by rating band and tenor → spread over the matching G-Sec point → spread against leverage and cover → interrogate each outlier: liquidity, structure, or mispricing?</div></li>
@@ -620,7 +629,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <li><div><b>Try an inversion:</b> set 2Y above 10Y and the verdict flips — the shape that historically asks hard questions about policy tightness.</div></li>
       </ul></div>
       <div class="panel"><h3>Method &amp; limits</h3><ul class="check">
-        <li><div><b>Method:</b> build a clean tenor dataset from RBI / CCIL → decompose episodes into level, slope, curvature → attribute moves to policy, auction supply and liquidity.</div></li>
+        <li><div><b>Method:</b> in this illustrative version, decompose the yields entered above into level, slope and curvature. A dated version would first build a clean tenor dataset from a named public source, then attribute moves to policy, auction supply and liquidity.</div></li>
         <li><div><b>Attribution discipline:</b> a move is only “explained” when a dated policy decision, auction result or liquidity operation lines up with it.</div></li>
         <li><div><b>Limit:</b> benchmark yields hide on-the-run / off-the-run gaps; a full study notes which security each point came from.</div></li>
         <li><div><b>Why it matters here:</b> Projects 03 and 06 price credit off this curve — a 20 bp curve move can masquerade as a credit view if it is not stripped out.</div></li>
@@ -809,14 +818,14 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
           <li><div><b>Credit ratios</b><span>Leverage, coverage and cash-flow conversion over five years.</span></div></li>
           <li><div><b>Maturity &amp; covenants</b><span>Refinancing wall, headroom, and what triggers trouble first.</span></div></li>
           <li><div><b>Valuation &amp; relative value</b><span>Yield and spread against peers and the G-Sec curve.</span></div></li>
-          <li><div><b>Risks, sources &amp; date</b><span>What would prove the view wrong; every figure traceable to a public source.</span></div></li>
+          <li><div><b>Risks, sources &amp; date</b><span>What would prove the view wrong. In the current worked examples the inputs are hypothetical and labelled; in a future note on a named issuer, any real figure would carry its date and source alongside it.</span></div></li>
         </ol>
       </div>
       <div class="panel">
         <h3>Publishing principles</h3>
         <p>How this portfolio stays credible — and within the rules — alongside a full-time credit role.</p>
         <ul class="check">
-          <li><div><b>Public data only.</b> Annual reports, exchange filings, RBI / SEBI / CCIL publications. No confidential workplace or client information, ever.</div></li>
+          <li><div><b>Public data only, when real issuers arrive.</b> The current examples are hypothetical; a future named-issuer note would draw only on public material such as annual reports, exchange filings and regulator or market publications. No confidential workplace or client information, ever.</div></li>
           <li><div><b>Educational, not advisory.</b> No buy / sell / hold calls, price targets or personalised recommendations.</div></li>
           <li><div><b>Method shown.</b> Models and assumptions published alongside conclusions, so anyone can re-run the numbers.</div></li>
           <li><div><b>AI checked, not trusted.</b> Every AI-extracted figure verified against the source document before it appears.</div></li>
@@ -1057,15 +1066,20 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
     <p class="kicker">Methods &amp; AI</p>
     <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">AI does the extraction.<br><em>Judgement</em> stays mine.</h1>
     <p class="lede">AI is not a separate subject in this portfolio — it is inside every project, doing the reading, extraction and first-pass structuring, while the credit view, the assumptions and the final numbers remain human and verifiable.</p>
+    <aside class="source-note" aria-label="How the figures on this site are sourced">
+      <h2>A note on sourcing, before the method</h2>
+      <p>The six projects currently published here use hypothetical issuers throughout. Their starting yields and other inputs are illustrative, the outputs are calculated live from whatever values are entered on the page, and no data has been copied from any other website. Apart from links to my own blog and LinkedIn writing, and credited notes on books by Monika Halan and Benjamin Graham, there is no external content reproduced on this site.</p>
+      <p>The RBI / CCIL / NSE / BSE / SEBI table further down this page therefore needs reading carefully: it names the kinds of public sources a future, named-issuer version would be built from. It does not describe the origin of the illustrative numbers in Projects 01–06, because those numbers have no market source — they are assumptions, labelled as such, for learning the method.</p>
+    </aside>
   </div>
 
   <section class="block" style="padding-top:24px"><div class="wrap">
     <div class="split">
       <div class="panel">
         <h3>The workflow, per project</h3>
-        <p>Same pipeline whether the issuer is an NBFC or a corporate.</p>
+        <p>The pipeline I would follow for a note on a named issuer. The six worked examples published so far are hypothetical, so their inputs are assumptions entered on the page rather than documents collected under this pipeline.</p>
         <ol class="steps">
-          <li><div><b>Collect</b><span>Annual reports, offer documents, exchange filings, rating rationales, RBI / CCIL data.</span></div></li>
+          <li><div><b>Collect</b><span>For a named issuer: annual reports, offer documents, exchange filings, rating rationales and dated market publications.</span></div></li>
           <li><div><b>Extract with AI</b><span>Debt schedules, covenant terms and segment data pulled from PDFs into structured tables.</span></div></li>
           <li><div><b>Verify by hand</b><span>Every extracted figure checked back to its page in the source. No exceptions.</span></div></li>
           <li><div><b>Model</b><span>Excel for ratios and scenarios; Python and Power Query for cleaning and repeatable data pulls.</span></div></li>
@@ -1078,8 +1092,8 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <p>The rules that keep AI-assisted research honest.</p>
         <ul class="check">
           <li><div><b>No confidential inputs.</b> Confidential workplace or client information never enters an external AI tool.</div></li>
-          <li><div><b>No invented numbers.</b> If a figure isn't in a public source, it doesn't appear — gaps are labelled as gaps.</div></li>
-          <li><div><b>Citations or it didn't happen.</b> Claims trace to a document, page and date.</div></li>
+          <li><div><b>Assumptions are labelled as assumptions.</b> The current projects use invented issuers and illustrative inputs, and say so wherever they appear. An invented number is never dressed up as a market figure, and gaps are labelled as gaps.</div></li>
+          <li><div><b>Real figures will carry their receipts.</b> That rule bites the moment a note uses a named issuer or a market price: the figure would be shown with its date and the public source it came from. It does not apply to the present hypothetical examples, whose inputs are assumptions rather than sourced facts — and they are labelled that way instead.</div></li>
           <li><div><b>Calculations in the open.</b> Formulas live in the published model, not inside a chat.</div></li>
           <li><div><b>Views are labelled.</b> Fact, estimate and opinion are kept visibly separate in every note.</div></li>
         </ul>
@@ -1088,7 +1102,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>Data sources</h2><p>Indian public data first. Where pricing data is restricted, the note says so rather than estimating around it.</p></div>
+    <div class="sec-head"><span class="no">01</span><h2>Data sources for future named-issuer work</h2><p>These categories are the plan for later versions built around real issuers — they are not the source of the illustrative figures in Projects 01–06. Where pricing data is restricted, a future note would say so rather than estimating around it.</p></div>
     <div class="tbl-wrap"><table>
       <thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
       <tbody>
@@ -1142,8 +1156,8 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <p>The standing disclosures for everything published here.</p>
         <ul class="check">
           <li><div><b>Educational portfolio.</b> Not investment advice, not a research recommendation, not an offer to buy or sell any security.</div></li>
-          <li><div><b>Personal views.</b> Everything here is my own work, built only from public sources.</div></li>
-          <li><div><b>Public sources, dated.</b> Figures come from the sources cited in each note and age quickly — check the date.</div></li>
+          <li><div><b>Personal views.</b> Everything here is my own work. The project examples are hypothetical; any future work on a named issuer would be built only from public sources.</div></li>
+          <li><div><b>Illustrative now, dated if real later.</b> The figures in Projects 01–06 are assumptions computed from the inputs shown, not market data. If a real figure is ever introduced, it will appear with its date and source, and should be checked against both before use.</div></li>
           <li><div><b>Do your own work.</b> Verify before acting; bond prices and credit conditions move.</div></li>
         </ul>
       </div>
@@ -1154,7 +1168,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 
 <footer>
   <div class="wrap">
-    <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio built from public data. It is not investment advice or a recommendation to buy, sell or hold any security, and the views are entirely my own. No confidential workplace or client information is used anywhere on this site.</p>
+    <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio. Its six projects use hypothetical issuers and illustrative figures computed from the inputs shown; any future work on a named issuer would use public data only. It is not investment advice or a recommendation to buy, sell or hold any security, and the views are entirely my own. No confidential workplace or client information is used anywhere on this site.</p>
     <span class="sig">Shashidhar Reddy Enugala · Hyderabad, India<br><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a></span>
   </div>
 </footer>
@@ -1168,7 +1182,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
     <p class="question" id="sheet-question"></p>
     <div class="spec" id="sheet-spec"></div>
     <h4>Method</h4><ul id="sheet-method"></ul>
-    <h4>Public data</h4><ul id="sheet-data"></ul>
+    <h4>Sources a named-issuer version would use</h4><ul id="sheet-data"></ul>
     <h4>Deliverable</h4><div class="deliverable" id="sheet-deliverable"></div>
     <h4>What it demonstrates</h4><p id="sheet-value" style="color:var(--ink2);margin:0"></p>
     <div id="sheet-link" style="margin-top:24px"></div>
@@ -1207,11 +1221,11 @@ var PROJECTS = [
     title:"What the spread is really paying for",
     question:"Across issuers and tenors, where does spread compensation look generous — and where is it thin for the risk?",
     difficulty:"Intermediate → advanced", effort:"Completed · Dec 2026", tools:["Excel","Python","Spread analysis"],
-    method:["Assemble a peer set of corporate bonds by rating band and tenor",
+    method:["Work through an illustrative peer set by rating band and tenor (a named-bond version would assemble its peer set from dated market data)",
             "Compute yield and spread over the matching G-Sec point for each instrument",
             "Plot spread against leverage and coverage to find outliers in both directions",
             "Interrogate each outlier: liquidity, structure, or genuine mispricing?"],
-    data:["CCIL corporate bond market data (noting access limits where they apply)","NSE / BSE debt segment disclosures","RBI G-Sec yields for the benchmark curve","Issuer financials from Projects 01–02"],
+    data:["Published version: an invented peer set and illustrative yields — no traded bond is priced","A named-bond version would need dated corporate-bond pricing, with access limits stated where they apply","It would also draw on exchange debt disclosures, benchmark G-Sec yields for the same date, and issuer financials"],
     deliverable:"<b>A published relative-value study on this page</b> — spread over G-Sec, spread per turn of leverage and excess versus a leverage-adjusted peer reference, with an illustrative peer set and data limits stated. Educational; not a recommendation.",
     internal:"project-03", linkLabel:"Read the completed project ↓",
     value:"The bridge from credit opinion to market pricing — thinking like a desk, not just an underwriter." },
@@ -1219,12 +1233,12 @@ var PROJECTS = [
   { id:"p4", no:"PROJECT 04", cat:"G-Sec", catLabel:"Government bonds", status:"Published", statusClass:"live",
     title:"The G-Sec curve, explained by its moves",
     question:"What have level, slope and curvature actually done — and which forces (policy, supply, liquidity) drove each move?",
-    difficulty:"Intermediate", effort:"Completed · Dec 2026", tools:["Python","RBI / CCIL data","Visualisation"],
-    method:["Build a clean historical yield dataset across benchmark tenors from public sources",
+    difficulty:"Intermediate", effort:"Completed · Dec 2026", tools:["Python","Illustrative curve inputs","Visualisation"],
+    method:["In this published version, decompose illustrative yields entered by tenor; a dated version would first build a clean historical dataset from a named public source",
             "Decompose curve moves into level, slope and curvature over chosen episodes",
             "Line the moves up against RBI policy decisions, auction supply and liquidity conditions",
             "Present it as labelled figures a reader can audit, not screenshots"],
-    data:["RBI publications and auction results","CCIL G-Sec market data","Ministry of Finance borrowing calendar","RBI monetary policy statements"],
+    data:["Published version: illustrative yields entered on the page — no market dataset is reproduced","A dated version would draw on RBI publications and auction results","It would also need CCIL G-Sec market data, the borrowing calendar and policy statements, each cited by date"],
     deliverable:"<b>A published yield-curve study on this page</b> — enter yields by tenor and get the drawn curve plus level, slope, curvature and long-end decomposition, with attribution discipline and limits. Educational; not a recommendation.",
     internal:"project-04", linkLabel:"Read the completed project ↓",
     value:"Sovereign curve fluency — the benchmark every corporate spread in Projects 03 and 06 is measured against." },

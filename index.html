@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Shashidhar — Private Credit &amp; Fixed Income Research Portfolio</title>
+<title>Shashidhar — Credit Research Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -18,13 +18,22 @@
   --shadow:0 18px 44px rgba(11,31,58,.10);
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  :root:not([data-theme="light"]){
     --bg:#081426; --surface:#0d1e36; --surface2:#122844; --ink:#eaf1fb; --ink2:#c3d2e6;
     --muted:#8fa5c0; --line:#22395c; --line2:#33517c; --accent:#38b6d3; --accent-ink:#06202b;
     --amber:#f2b25c; --amber-bg:#2b2110; --green:#5fce9c; --green-bg:#0f2b1f;
     --navy:#050e1d; --shadow:0 18px 44px rgba(0,0,0,.4);
   }
 }
+:root[data-theme="dark"]{
+  --bg:#081426; --surface:#0d1e36; --surface2:#122844; --ink:#eaf1fb; --ink2:#c3d2e6;
+  --muted:#8fa5c0; --line:#22395c; --line2:#33517c; --accent:#38b6d3; --accent-ink:#06202b;
+  --amber:#f2b25c; --amber-bg:#2b2110; --green:#5fce9c; --green-bg:#0f2b1f;
+  --navy:#050e1d; --shadow:0 18px 44px rgba(0,0,0,.4);
+}
+.theme-btn{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--ink2);font-size:1rem;line-height:1;
+  width:2.5rem;height:2.5rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -54,13 +63,14 @@ nav.main button[aria-current="page"]{background:var(--navy);color:var(--navy-ink
   .bar{flex-wrap:wrap;padding-top:10px;padding-bottom:8px;gap:8px}
   nav.main{order:3;width:100%;margin-left:0;flex-wrap:wrap;padding-bottom:2px}
   nav.main button{white-space:nowrap;padding:8px 11px;font-size:.88rem}
+  .theme-btn{margin-left:auto}
   .gh-link{margin-left:auto}
 }
 
-/* ---------- pages ---------- */
-.page{display:none}
-.page.active{display:block;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- pages (single-page vertical flow) ---------- */
+.page{display:block;scroll-margin-top:76px}
+.page + .page{border-top:1px solid var(--line);margin-top:64px;padding-top:16px}
+section[id], .block[id]{scroll-margin-top:84px}
 
 /* ---------- hero ---------- */
 .hero{padding-top:56px}
@@ -302,17 +312,15 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#home" data-nav="home">Shashidhar<span>.</span><small>Private Credit &amp; Fixed Income</small></a>
-    <nav class="main" aria-label="Pages">
+    <a class="brand" href="#home" data-nav="home">Shashidhar<span>.</span><small>Credit Research</small></a>
+    <nav class="main" aria-label="Sections">
       <button type="button" data-nav="home" aria-current="page">Home</button>
       <button type="button" data-nav="research">Research</button>
-      <button type="button" data-nav="writing">Writing</button>
+      <button type="button" data-nav="writing">Insights</button>
       <button type="button" data-nav="about">About</button>
-      <button type="button" data-nav="methods">Methods &amp; AI</button>
       <button type="button" data-nav="contact">Contact</button>
     </nav>
-    <a class="gh-link" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="gh-link" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub ↗</a>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
   </div>
 </header>
 
@@ -322,11 +330,11 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Private Credit &amp; Fixed-Income Research</p>
+        <p class="kicker">Credit Research</p>
         <h1>Reading balance sheets the way <em>bondholders</em> do.</h1>
         <p class="lede">I'm Shashidhar Reddy Enugala — I work in asset-based lending (ABL) underwriting and portfolio management in Hyderabad, with about five years in the field. I've been writing about money, credit and markets since 2020; now I'm building that into an independent research portfolio in private credit, corporate credit, non-bank lenders, government securities and relative value, with the method shown and every worked example clearly hypothetical.</p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-primary" data-nav="writing">Read my writing →</button>
+          <button type="button" class="btn btn-primary" data-nav="writing">Read insights →</button>
           <button type="button" class="btn btn-ghost" data-nav="research">Research projects</button>
         </div>
       </div>
@@ -391,7 +399,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <span class="meta"><span>Blog</span><span class="open">Read →</span></span>
       </a>
     </div>
-    <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="writing">All writing — blog &amp; LinkedIn →</button></p>
+    <p style="margin:22px 0 0"><button type="button" class="btn btn-ghost" data-nav="writing">All insights — blog &amp; LinkedIn →</button></p>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -432,7 +440,10 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div>
 
   <section class="block" style="padding-top:24px"><div class="wrap">
-    <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+    <div class="hero-cta" style="margin-top:20px">
+      <a class="btn btn-ghost" href="#methods-section">Methods &amp; AI ↓</a>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by category" style="margin-top:22px"></div>
     <div class="grid" id="research-grid"></div>
   </div></section>
 
@@ -834,13 +845,60 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
       </div>
     </div>
   </div></section>
+  <section class="block" id="methods-section"><div class="wrap">
+    <div class="sec-head"><span class="no">METHODS &amp; AI</span><h2>AI does the extraction. <em>Judgement</em> stays mine.</h2><p>AI sits inside every project for reading, extraction and first-pass structuring — the credit view, assumptions and final numbers stay human and verifiable.</p></div>
+    <aside class="source-note" aria-label="How the figures on this site are sourced" style="margin-top:0;margin-bottom:24px">
+      <h2>A note on sourcing, before the method</h2>
+      <p>The six projects currently published here use hypothetical issuers throughout. Their starting yields and other inputs are illustrative, the outputs are calculated live from whatever values are entered on the page, and no data has been copied from any other website. Apart from links to my own blog and LinkedIn writing, and credited notes on books by Monika Halan and Benjamin Graham, there is no external content reproduced on this site.</p>
+      <p>The public source table below names the kinds of primary sources a named-issuer note draws from. It does not describe the origin of the illustrative numbers in Projects 01–06, because those numbers are labelled assumptions for teaching the method.</p>
+    </aside>
+    <div class="split">
+      <div class="panel">
+        <h3>The workflow, per project</h3>
+        <p>The pipeline for a note on a named issuer. Projects 01–06 are hypothetical, so their inputs are assumptions entered on the page rather than documents collected under this pipeline.</p>
+        <ol class="steps">
+          <li><div><b>Collect</b><span>Annual reports, 10-Ks, offer documents, exchange filings, rating rationales and dated market publications.</span></div></li>
+          <li><div><b>Extract with AI</b><span>Debt schedules, covenant terms and segment data pulled from public PDFs using cited tools (e.g. NotebookLM) into structured tables.</span></div></li>
+          <li><div><b>Verify by hand</b><span>Every extracted figure checked back to its page in the source. No exceptions.</span></div></li>
+          <li><div><b>Model</b><span>Excel for ratios and scenarios; Python and Power Query for cleaning and repeatable data pulls.</span></div></li>
+          <li><div><b>Challenge</b><span>AI asked to argue the bear case; disagreements resolved from the documents, not the model.</span></div></li>
+          <li><div><b>Publish</b><span>Report, model and sources together — reproducible by any reader.</span></div></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Guardrails</h3>
+        <p>The rules that keep AI-assisted research honest.</p>
+        <ul class="check">
+          <li><div><b>No confidential inputs.</b> Confidential workplace or client information never enters an external AI tool.</div></li>
+          <li><div><b>Assumptions are labelled as assumptions.</b> The current projects use invented issuers and illustrative inputs, and say so wherever they appear.</div></li>
+          <li><div><b>Real figures carry their receipts.</b> Every named-issuer figure is shown with its date and public source.</div></li>
+          <li><div><b>Calculations in the open.</b> Formulas live in the published model, not inside a chat.</div></li>
+          <li><div><b>Views are labelled.</b> Fact, estimate and opinion are kept visibly separate in every note.</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:42px"><span class="no">SOURCES</span><h2>Data sources for named-issuer work</h2><p>Public categories planned for named-issuer notes — not the source of illustrative inputs in Projects 01–06.</p></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
+      <tbody>
+        <tr><td>RBI</td><td>Policy rates, G-Sec auctions, banking &amp; NBFC statistics, financial stability reports</td><td data-l="Used in">01 · 04 · 06</td></tr>
+        <tr><td>CCIL</td><td>G-Sec and corporate bond market data, yield information</td><td data-l="Used in">03 · 04</td></tr>
+        <tr><td>NSE / BSE</td><td>Exchange filings, debt listing disclosures, corporate announcements</td><td data-l="Used in">01 · 02 · 05</td></tr>
+        <tr><td>SEBI</td><td>Issue regulations, disclosure requirements, research-analyst framework</td><td data-l="Used in">All — publishing rules</td></tr>
+        <tr><td>Annual reports, 10-Ks &amp; credit agreements</td><td>Financials, debt maturity schedules, covenant terms, security details</td><td data-l="Used in">01 · 02 · 05 · 06</td></tr>
+        <tr><td>Rating agency publications</td><td>Methodologies, rationales, default and transition studies</td><td data-l="Used in">01 · 02 · 06</td></tr>
+      </tbody>
+    </table></div>
+    <div class="sec-head" style="margin-top:42px"><span class="no">TOOLKIT</span><h2>Bond maths, live</h2><p>Annual-pay bond, face value 100. Price, duration and convexity update as you move the inputs.</p></div>
+    <div id="calc-slot-methods"></div>
+  </div></section>
 </div>
 
 
 <!-- ================= WRITING ================= -->
 <div class="page" id="page-writing">
   <div class="wrap" style="padding-top:48px">
-    <p class="kicker">Writing · Since 2020</p>
+    <p class="kicker">Insights · Since 2020</p>
     <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">Writing about money,<br>before it was a <em>portfolio</em>.</h1>
     <p class="lede">Eight posts on my blog and five articles on LinkedIn, published between 2020 and 2021 — on guarantees and credit reports, the RBI, housing finance, project finance and the books that shaped how I think. The research projects on this site are the next chapter of the same habit, at institutional depth.</p>
     <div class="hero-cta">
@@ -850,8 +908,9 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div>
 
   <section class="block" style="padding-top:36px"><div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>From the blog</h2><p>srenugala.blogspot.com — newest first. Reading notes are labelled as such and credited to their authors.</p></div>
+    <div class="sec-head"><span class="no">01</span><h2>From the blog &amp; notes</h2><p>Short essays, market commentary, book notes &amp; future credit articles — newest first. Reading notes are credited to their authors.</p></div>
     <div class="grid">
+      <!-- FUTURE ARTICLES: Copy one <a class="card"> block below and update link, tag, date, title & summary -->
       <a class="card" href="https://srenugala.blogspot.com/2021/08/should-you-sign-as-guarantor.html" target="_blank" rel="noopener">
         <span class="top"><span class="no">CREDIT &amp; GUARANTEES</span><span class="date">14 Aug 2021</span></span>
         <h3>Should you sign as a guarantor?</h3>
@@ -956,7 +1015,8 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <div class="fact"><span class="k">Focus</span><span class="v">Private credit &amp; fixed income<span>Direct lending · Corporate · NBFC · G-Sec · leveraged finance</span></span></div>
         <div class="fact"><span class="k">Tools</span><span class="v">Excel · Power Query · GitHub · AI-assisted research<span>NotebookLM · Python (learning) · SQL (planned)</span></span></div>
         <div class="fact"><span class="k">Email</span><span class="v"><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a></span></div>
-        <div class="fact"><span class="k">Direction</span><span class="v">Private credit &amp; fixed-income research<span>Independent learning, personal investing &amp; long-term credit craft</span></span></div>
+        <div class="fact"><span class="k">Profiles</span><span class="v"><a href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <div class="fact"><span class="k">Direction</span><span class="v">Credit research<span>Private credit, fixed income, personal investing &amp; long-term craft</span></span></div>
       </div>
     </div>
   </div>
@@ -1066,90 +1126,25 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
   </div></section>
 </div>
 
-<!-- ================= METHODS ================= -->
-<div class="page" id="page-methods">
-  <div class="wrap" style="padding-top:48px">
-    <p class="kicker">Methods &amp; AI</p>
-    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">AI does the extraction.<br><em>Judgement</em> stays mine.</h1>
-    <p class="lede">AI is not a separate subject in this portfolio — it is inside every project, doing the reading, extraction and first-pass structuring, while the credit view, the assumptions and the final numbers remain human and verifiable.</p>
-    <aside class="source-note" aria-label="How the figures on this site are sourced">
-      <h2>A note on sourcing, before the method</h2>
-      <p>The six projects currently published here use hypothetical issuers throughout. Their starting yields and other inputs are illustrative, the outputs are calculated live from whatever values are entered on the page, and no data has been copied from any other website. Apart from links to my own blog and LinkedIn writing, and credited notes on books by Monika Halan and Benjamin Graham, there is no external content reproduced on this site.</p>
-      <p>The RBI / CCIL / NSE / BSE / SEBI table further down this page therefore needs reading carefully: it names the kinds of public sources a future, named-issuer version would be built from. It does not describe the origin of the illustrative numbers in Projects 01–06, because those numbers have no market source — they are assumptions, labelled as such, for learning the method.</p>
-    </aside>
-  </div>
-
-  <section class="block" style="padding-top:24px"><div class="wrap">
-    <div class="split">
-      <div class="panel">
-        <h3>The workflow, per project</h3>
-        <p>The pipeline I would follow for a note on a named issuer. The six worked examples published so far are hypothetical, so their inputs are assumptions entered on the page rather than documents collected under this pipeline.</p>
-        <ol class="steps">
-          <li><div><b>Collect</b><span>For a named issuer: annual reports, offer documents, exchange filings, rating rationales and dated market publications.</span></div></li>
-          <li><div><b>Extract with AI</b><span>Debt schedules, covenant terms and segment data pulled from public PDFs using cited tools (e.g. NotebookLM) into structured tables.</span></div></li>
-          <li><div><b>Verify by hand</b><span>Every extracted figure checked back to its page in the source. No exceptions.</span></div></li>
-          <li><div><b>Model</b><span>Excel for ratios and scenarios; Python and Power Query for cleaning and repeatable data pulls.</span></div></li>
-          <li><div><b>Challenge</b><span>AI asked to argue the bear case; disagreements resolved from the documents, not the model.</span></div></li>
-          <li><div><b>Publish</b><span>Report, model and sources together — reproducible by any reader.</span></div></li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h3>Guardrails</h3>
-        <p>The rules that keep AI-assisted research honest.</p>
-        <ul class="check">
-          <li><div><b>No confidential inputs.</b> Confidential workplace or client information never enters an external AI tool.</div></li>
-          <li><div><b>Assumptions are labelled as assumptions.</b> The current projects use invented issuers and illustrative inputs, and say so wherever they appear. An invented number is never dressed up as a market figure, and gaps are labelled as gaps.</div></li>
-          <li><div><b>Real figures will carry their receipts.</b> That rule bites the moment a note uses a named issuer or a market price: the figure would be shown with its date and the public source it came from. It does not apply to the present hypothetical examples, whose inputs are assumptions rather than sourced facts — and they are labelled that way instead.</div></li>
-          <li><div><b>Calculations in the open.</b> Formulas live in the published model, not inside a chat.</div></li>
-          <li><div><b>Views are labelled.</b> Fact, estimate and opinion are kept visibly separate in every note.</div></li>
-        </ul>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>Data sources for future named-issuer work</h2><p>These categories are the plan for later versions built around real issuers — they are not the source of the illustrative figures in Projects 01–06. Where pricing data is restricted, a future note would say so rather than estimating around it.</p></div>
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>Source</th><th>What it provides</th><th>Used in</th></tr></thead>
-      <tbody>
-        <tr><td>RBI</td><td>Policy rates, G-Sec auctions, banking &amp; NBFC statistics, financial stability reports</td><td data-l="Used in">01 · 04 · 06</td></tr>
-        <tr><td>CCIL</td><td>G-Sec and corporate bond market data, yield information</td><td data-l="Used in">03 · 04</td></tr>
-        <tr><td>NSE / BSE</td><td>Exchange filings, debt listing disclosures, corporate announcements</td><td data-l="Used in">01 · 02 · 05</td></tr>
-        <tr><td>SEBI</td><td>Issue regulations, disclosure requirements, research-analyst framework</td><td data-l="Used in">All — publishing rules</td></tr>
-        <tr><td>Annual reports, 10-Ks &amp; credit agreements</td><td>Financials, debt maturity schedules, covenant terms, security details</td><td data-l="Used in">01 · 02 · 05 · 06</td></tr>
-        <tr><td>Rating agency publications</td><td>Methodologies, rationales, default and transition studies</td><td data-l="Used in">01 · 02 · 06</td></tr>
-      </tbody>
-    </table></div>
-  </div></section>
-
-  <section class="block"><div class="wrap">
-    <div class="sec-head"><span class="no">02</span><h2>Bond maths, live</h2><p>Annual-pay bond, face value 100. Price, duration and convexity update as you move the inputs.</p></div>
-    <div id="calc-slot-methods"></div>
-  </div></section>
-</div>
-
 <!-- ================= CONTACT ================= -->
 <div class="page" id="page-contact">
-  <div class="wrap" style="padding-top:48px">
+  <section class="block" id="contact-section" style="padding-top:48px"><div class="wrap">
     <div class="contact-box">
       <p class="kicker" style="color:#38b6d3">Contact</p>
       <h2>Talk credit with me.</h2>
-      <p>I'm deepening my craft in private credit and fixed-income research, and I publish the work calmly as I go. If you work in private credit, credit research, treasury, rating agencies or fixed-income investing — or you simply disagree with a conclusion in a note — I'd value the conversation. Email me at <a href="mailto:shashidharreddye@gmail.com" style="color:#38b6d3;font-weight:700">shashidharreddye@gmail.com</a>, connect on LinkedIn — where I write for 2K followers — read the blog archive, or find code, models and project repositories on GitHub.</p>
+      <p>I'm deepening my craft in private credit and fixed-income research, and I publish the work calmly as I go. If you work in private credit, credit research, treasury, rating agencies or fixed-income investing — or you simply disagree with a conclusion in a note — I'd value the conversation. Email me at <a href="mailto:shashidharreddye@gmail.com" style="color:#38b6d3;font-weight:700">shashidharreddye@gmail.com</a>, connect on LinkedIn, read the blog archive, or find repositories on GitHub.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:shashidharreddye@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-        <a class="btn btn-ghost" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Read the blog ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub profile ↗</a>
-        <button type="button" class="btn btn-ghost" data-nav="research">Read the research</button>
+        <button type="button" class="btn btn-ghost" id="copy-email" data-email="shashidharreddye@gmail.com">Copy email</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/shashidharreddye/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/shashidharenugala" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="https://srenugala.blogspot.com/" target="_blank" rel="noopener">Blog ↗</a>
       </div>
     </div>
-  </div>
-
-  <section class="block"><div class="wrap">
-    <div class="split">
+    <div class="split" style="margin-top:20px">
       <div class="panel">
         <h3>What I'm looking for</h3>
-        <p>Roles and conversations where this portfolio is the evidence.</p>
+        <p>Conversations and areas where this portfolio is the evidence.</p>
         <ul class="check">
           <li><div><b>Private credit &amp; direct lending</b> — structure, covenants, downside stress and recovery.</div></li>
           <li><div><b>Credit &amp; fixed-income research</b> — corporate, non-bank lender and FI coverage.</div></li>
@@ -1163,7 +1158,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
         <ul class="check">
           <li><div><b>Educational portfolio — no external funds.</b> Not investment advice, not a research recommendation, not an offer to buy or sell any security, and not soliciting or managing external money.</div></li>
           <li><div><b>Personal views.</b> Everything here is my own work. The project examples are hypothetical; any future work on a named issuer would be built only from public sources.</div></li>
-          <li><div><b>Illustrative now, dated if real later.</b> The figures in Projects 01–06 are assumptions computed from the inputs shown, not market data. If a real figure is ever introduced, it will appear with its date and source, and should be checked against both before use.</div></li>
+          <li><div><b>Illustrative now, dated if real later.</b> The figures in Projects 01–06 are assumptions computed from the inputs shown, not market data. Any real figure carries its date and source.</div></li>
           <li><div><b>Do your own work.</b> Verify before acting; bond prices and credit conditions move.</div></li>
         </ul>
       </div>
@@ -1175,7 +1170,7 @@ footer .sig{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--m
 <footer>
   <div class="wrap">
     <p><b style="color:var(--ink2)">Disclaimer.</b> This is a personal, educational research portfolio. Its six projects use hypothetical issuers and illustrative figures computed from the inputs shown; any future work on a named issuer would use public data only. It is not investment advice or a recommendation to buy, sell or hold any security, and the views are entirely my own. No confidential workplace or client information is used anywhere on this site.</p>
-    <span class="sig">Shashidhar Reddy Enugala · Hyderabad, India<br><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a></span>
+    <span class="sig">Shashidhar Reddy Enugala · Hyderabad, India<br><a href="mailto:shashidharreddye@gmail.com">shashidharreddye@gmail.com</a> · <a href="#top" id="back-to-top">Back to top ↑</a></span>
   </div>
 </footer>
 
@@ -1302,7 +1297,8 @@ function renderResearch(){
     ? list.map(cardHTML).join("")
     : '<div class="empty">No projects in this category yet.</div>';
   document.getElementById("filters").innerHTML = CATS.map(function(c){
-    return '<button type="button" data-cat="'+c+'" aria-pressed="'+(c===activeCat)+'">'+c+'</button>';
+    var n = PROJECTS.filter(function(p){return c==="All" || p.cat===c;}).length;
+    return '<button type="button" data-cat="'+c+'" aria-pressed="'+(c===activeCat)+'">'+c+' ('+n+')</button>';
   }).join("");
 }
 
@@ -1348,17 +1344,38 @@ document.getElementById("sheet-close").addEventListener("click", closeProject);
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeProject(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape" && overlay.classList.contains("open")) closeProject(); });
 
-/* ---------- navigation ---------- */
-function showPage(name){
-  document.querySelectorAll(".page").forEach(function(pg){ pg.classList.remove("active"); });
-  var el = document.getElementById("page-"+name);
-  if(el) el.classList.add("active");
+/* ---------- navigation (smooth vertical scroll + scrollspy) ---------- */
+function setActiveNav(name){
   document.querySelectorAll("nav.main button").forEach(function(b){
     if(b.getAttribute("data-nav")===name) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
-  window.scrollTo(0,0);
-  if(history.replaceState) history.replaceState(null,"","#"+name);
+}
+function showPage(name){
+  var el = document.getElementById("page-"+name);
+  if(name==="home"){
+    setActiveNav("home");
+    window.scrollTo({top:0, behavior:"smooth"});
+  } else if(el){
+    setActiveNav(name);
+    el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  if(history.replaceState) history.replaceState(null,"","#"+(name==="writing"?"insights":name));
+}
+if("IntersectionObserver" in window){
+  var navIds = ["home","research","writing","about","contact"];
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var id = entry.target.id.replace("page-","");
+        setActiveNav(id);
+      }
+    });
+  }, { rootMargin: "-25% 0px -65% 0px", threshold: 0 });
+  navIds.forEach(function(id){
+    var s = document.getElementById("page-"+id);
+    if(s) spy.observe(s);
+  });
 }
 document.addEventListener("click", function(e){
   var nav = e.target.closest("[data-nav]");
@@ -1652,8 +1669,54 @@ bindModel(["s-ebitda","s-debt","s-interest","s-assets","s-coupon","s-years","s-y
 
 renderHome();
 renderResearch();
+/* ---------- theme toggle ---------- */
+(function(){
+  var btn = document.getElementById("theme-toggle");
+  var root = document.documentElement;
+  function currentTheme(){
+    var t = root.getAttribute("data-theme");
+    if(t==="dark"||t==="light") return t;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light";
+  }
+  function applyTheme(t){
+    root.setAttribute("data-theme", t);
+    if(btn){ btn.textContent = t==="dark" ? "☀" : "☾"; btn.setAttribute("aria-label", t==="dark" ? "Switch to light theme" : "Switch to dark theme"); }
+  }
+  try { var saved = localStorage.getItem("theme"); if(saved==="dark"||saved==="light") applyTheme(saved); else if(btn) btn.textContent = currentTheme()==="dark" ? "☀" : "☾"; } catch(e){}
+  if(btn) btn.addEventListener("click", function(){
+    var next = currentTheme()==="dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch(e){}
+  });
+})();
+/* ---------- copy email & back to top ---------- */
+var copyBtn = document.getElementById("copy-email");
+if(copyBtn) copyBtn.addEventListener("click", function(){
+  var email = copyBtn.getAttribute("data-email") || "shashidharreddye@gmail.com";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(function(){
+      copyBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copyBtn.textContent = "Copy email"; }, 1800);
+    });
+  }
+});
+var topBtn = document.getElementById("back-to-top");
+if(topBtn) topBtn.addEventListener("click", function(e){
+  e.preventDefault(); window.scrollTo({top:0, behavior:"smooth"});
+});
+/* ---------- initial route (vertical scroll; old #methods / #writing / #contact supported) ---------- */
 var start = (location.hash||"").replace("#","");
-if(["home","research","writing","about","methods","contact"].indexOf(start)>-1) showPage(start);
+if(["research","writing","about","contact"].indexOf(start)>-1) setTimeout(function(){ showPage(start); }, 60);
+else if(start==="insights") setTimeout(function(){ showPage("writing"); }, 60);
+else if(start==="methods"||start==="methods-section"){
+  setActiveNav("research");
+  var ms = document.getElementById("methods-section");
+  if(ms) setTimeout(function(){ ms.scrollIntoView({behavior:"smooth",block:"start"}); }, 80);
+} else if(start==="contact-section"){
+  setActiveNav("contact");
+  var cs = document.getElementById("contact-section");
+  if(cs) setTimeout(function(){ cs.scrollIntoView({behavior:"smooth",block:"start"}); }, 80);
+}
 </script>
 </body>
 </html>
